@@ -25,11 +25,11 @@ See also https://github.com/RotherOSS/otobo-docker/issues/40.
 * Create a self-signed cert as loosely described in https://doc.otobo.org/manual/installation/stable/en/content/installation-docker.html
 * Create a Docker volume for nginx as described above
 * In dot_env.m4:
-    * give value for OTOBO_ROOT_PASSWORD
-    * give value for OTOBO_WEB_PORT, as port 80 is often taken
-    * OTOBO_NGINX_SSL_CERTIFICATE=/etc/nginx/ssl/otobo_nginx-selfsigned.crt
-    * OTOBO_NGINX_SSL_CERTIFICATE_KEY=/etc/nginx/ssl/otobo_nginx-selfsigned.key
-    * uncomment the lines that contain otobo_var
+    * set value for OTOBO_ROOT_PASSWORD
+    * set value for OTOBO_WEB_PORT, as port 80 is often taken
+    * set OTOBO_NGINX_SSL_CERTIFICATE=/etc/nginx/ssl/otobo_nginx-selfsigned.crt
+    * set OTOBO_NGINX_SSL_CERTIFICATE_KEY=/etc/nginx/ssl/otobo_nginx-selfsigned.key
+    * uncomment the lines that contain `otobo_var`
 * ./scripts/devel/generate_dot_env.sh --template dot_env.m4 --repository "" --tag local-10.0.x
 * ignore: cp: Aufruf von stat für '.env' nicht möglich: Datei oder Verzeichnis nicht gefunden
 
