@@ -6,7 +6,7 @@ See also https://github.com/RotherOSS/otobo-docker/issues/40.
 
 ## Creating the local Docker images
 
-* mkdir ~/devel/otobo_testing
+* `mkdir ~/devel/otobo_testing`
 * cd ~/devel/otobo_testing
 * git clone https://github.com/RotherOSS/otobo
 * cd ~/devel/otobo_testing/otobo
