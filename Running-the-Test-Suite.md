@@ -14,9 +14,11 @@ See also https://github.com/RotherOSS/otobo-docker/issues/40.
 * ./bin/docker/build_docker_images.sh
 * docker images | grep local-10.0.x
 
+`
 otobo-elasticsearch                             local-10.0.x    f455cc1ca205   40 seconds ago   984MB
-otobo-nginx-webproxy                            local-10.0.x    351846cb5cb8   44 seconds ago   168MB   `
-otobo                                           local-10.0.x    e87b3ff84c95   51 seconds ago   1.6GB
+otobo-nginx-webproxy                            local-10.0.x    351846cb5cb8   44 seconds ago   168MB
+otobo                                           local-10.0.x    e87b3ff84c95   51 seconds ago   1.6GB 
+`
 
 ## Setting up Docker-Compose
 * cd ~/devel/otobo_testing
