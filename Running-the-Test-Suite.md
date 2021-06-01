@@ -1,6 +1,6 @@
-# Some Notes on How to Run the Test Suite including the Selenium Tests
+# How to Run the Test Suite including the Selenium Tests
 
-This page should give people that want to run the OTOBO test suite some starters.
+This page should give people that want to run the OTOBO test suite some pointers.
 
 Here is a list of what is needed to running the test suite. No worries, most batteries are included.
 
@@ -9,17 +9,16 @@ Here is a list of what is needed to running the test suite. No worries, most bat
    * the web server
    * the OTOBO daemon
    * ElasticSearch
-* the tests themselves
-* a browser that is remote controllable for the Selenium tests
+* the test scripts themselves
+* a browser that is remote controllable for the Selenium tests, here we use a Chrome browser
    * some test date that the browser can use
    * a possibility to see what the browser is doing
 * a machine where the tests runs
 * one or two consoles where we can start the scripts and inspect the progress, screen and tmux are your friends
 
-Most of what we need can be supplied by Docker images. So we can run everything on a single Linux machine. So let's proceed with the
-setup I currently use, that is on a laptop while sitting in the Sun.
+Most of what we need can be supplied by Docker images. This means that we can run everything on a single Linux machine. That's what I do in my current setup and in this tutorial.
 
-All of the following is a work in progress. See https://github.com/RotherOSS/otobo-docker/issues/40 for future simplifications.
+All of the following is a work in progress and some simplification are imagined, but not yet planned. See https://github.com/RotherOSS/otobo-docker/issues/40.
 
 First let's check our requirements. We need Git, Docker and Docker Compose. The minimal versions are documented in https://doc.otobo.org/manual/installation/stable/en/content/installation-docker.html#requirements. Furthermore install Remina on your machine.
 
