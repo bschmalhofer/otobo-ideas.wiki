@@ -1,6 +1,8 @@
 # Some Notes on How to Run the Test Suite including the Selenium Tests
 
-This page should give people that want to run the OTOBO test suite some starters. First let's collect what is needed to running the test suite.
+This page should give people that want to run the OTOBO test suite some starters.
+
+Here is a list of what is needed to running the test suite. No worries, most batteries are included.
 
 * some form of OTOBO installation, including
    * the database service
@@ -19,7 +21,7 @@ setup I currently use, that is on a laptop while sitting in the Sun.
 
 All of the following is a work in progress. See https://github.com/RotherOSS/otobo-docker/issues/40 for future simplifications.
 
-First let's check our requirements. We need Git, Docker and Docker Compose. The minimal versions are documented in https://doc.otobo.org/manual/installation/stable/en/content/installation-docker.html#requirements.
+First let's check our requirements. We need Git, Docker and Docker Compose. The minimal versions are documented in https://doc.otobo.org/manual/installation/stable/en/content/installation-docker.html#requirements. Furthermore install Remina on your machine.
 
 Now let's create an installation with the current development version of OTOBO. 
 
@@ -63,22 +65,8 @@ Some extra flexibility can be earned by creating _.env_ from a customized templa
 
 * `cd ~/devel/otobo_testing/otobo`
 * `docker exec -t otobo_web_1 bash -c " date ; ls -l prove_*.out ; wc -l prove_*.out ; grep '^not ok ' prove_*.out | grep -v -c '# TODO'"`
+* Remina: the host is `localhost` and the password is `secret`.
 * copy the report file
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
