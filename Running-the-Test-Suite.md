@@ -87,6 +87,8 @@ Switch to another console.
 * `docker cp otobo_web_1:/opt/otobo/prove_10.0.x_2021-06-02-140536.out .`
     * use the file name from the command before
 
+## TODO:
 
+* copy the test report in a subfolder, this simplifies the `docker cp` command
 
 
