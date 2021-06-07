@@ -17,6 +17,7 @@ In the commands we use the branch **rel-10_1**, but any other branch should work
 * `sudo bin/otobo.SetPermissions.pl --otobo-user=$USER`  for development I want to avoid having to switch to _otobo_
 * `rm Kernel/Config/Files/ZZZ*.pm`
 * `cp Kernel/Config.pm.dist Kernel/Config.pm`
+* `bin/otobo.CheckSum.pl -a create`    # there is an UnitTest for that
 * `cd /opt`
 * `sudo rm -rf otobo`   **ATTENTION: is important date deleted?**  Should be fine when /opt/otobo already is a symlink.
 * `sudo ln -s ~/devel/OTOBO/otobo`
@@ -35,34 +36,32 @@ In the commands we use the branch **rel-10_1**, but any other branch should work
 
 Activate Selenium testing in _Kernel/Config.pm_.
 
-`    
-    # activate Selenium tests if the the host is available`
+`
+    # activate Selenium tests if the the host is available
     $Self->{'SeleniumTestsConfig'} = {
         remote_server_addr  => '127.0.0.1',
-        check_server_addr   => 1,                 # skip test when remote_server_addr can't be resolved via DNS
         port                => '4444',
         browser_name        => 'chrome',
         platform            => 'ANY',
     };
 `
 Start a Docker container with Chrome. 4444 is the port for remote controlling. 7900 is for VNC. 
-TODO: give a sensible name.
 
-`docker run -d -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome:latest`
+`docker run -d --name otobo_selenium -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome:latest`
 
 Watch the browser with Remina: localhost/secret.
 
 ## The web browser needs some sample files for running the tests.`
 
 `# create the target dir in the selenium container`
-`docker exec 360bf3074e14 sudo mkdir -p /opt/otobo/scripts/test`
-`docker exec 360bf3074e14 sudo chown seluser:seluser /opt/otobo`
+`docker exec otobo_selenium sudo mkdir -p /opt/otobo/scripts/test`
+`docker exec otobo_selenium sudo chown seluser:seluser /opt/otobo`
 
 `# copy the files`
-`docker cp scripts/test/sample 360bf3074e14:/opt/otobo/scripts/test`
+`docker cp scripts/test/sample otobo_selenium:/opt/otobo/scripts/test`
 
 `# make sure that the copied files are readable by seluser`
-`docker exec 360bf3074e14 sudo chown -R seluser:seluser /opt/otobo`
+`docker exec otobo_selenium sudo chown -R seluser:seluser /opt/otobo`
 
 # run the test suite
 
