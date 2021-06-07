@@ -49,7 +49,8 @@ Add the following to _Kernel/Config.pm_:
 
 Start a Docker container with Chrome. 4444 is the port for remote controlling. 7900 is for VNC. 
 
-`docker run -d --name otobo_selenium -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome:latest`
+`docker container rm otobo_selenium`
+`docker run -d --name otobo_selenium -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome-debug:3`
 
 Watch the browser with Remina: localhost/secret. **This does not work for me. Some setup issue???**
 
