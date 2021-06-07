@@ -34,7 +34,7 @@ In the commands we use the branch **rel-10_1**, but any other branch should work
 
 # Set up and launch a remote controllable Chrome browser
 
-Activate Selenium testing in _Kernel/Config.pm_. For [HOSTNAME] insert the hostname of your host. _localhost_ does not work because the remote controlled web browser is running in a Docker container.
+Activate Selenium testing in _Kernel/Config.pm_. For [HOSTNAME] insert the hostname of your host. If the hostname does not work, try the IP-Address. _localhost_ does not work because the remote controlled web browser is running in a Docker container.
 
 Add the following to _Kernel/Config.pm_:
 
