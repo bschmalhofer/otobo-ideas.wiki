@@ -1,4 +1,4 @@
-This page contains my notes regarding on how to set up a local development environment. Including how to run the test suite.
+This page contains notes on how to set up a local development environment. This includes how to run the test suite.
 
 # Create a regular installation
 
@@ -18,14 +18,14 @@ In the commands we use the branch **rel-10_1**, but any other branch should work
 * `rm Kernel/Config/Files/ZZZ*.pm`
 * `cp Kernel/Config.pm.dist Kernel/Config.pm`
 * `cd /opt`
-* `sudo rm -rf otobo`   **ATTENION: are you sure?**  Should be fine when /opt/otobo already is a symlink.
+* `sudo rm -rf otobo`   **ATTENTION: is important date deleted?**  Should be fine when /opt/otobo already is a symlink.
 * `sudo ln -s ~/devel/OTOBO/otobo`
-* `sudo rm /etc/apache2/sites-enabled/zzz_otobo.conf /etc/apache2/sites-available/zzz_otobo.conf`   **ATTENION: are you sure?**
+* `sudo rm /etc/apache2/sites-enabled/zzz_otobo.conf /etc/apache2/sites-available/zzz_otobo.conf`  **ATTENTION: is important date deleted?**
 * `cd /etc/apache2/sites-available`
 * `sudo ln -s ~/devel/OTOBO/otobo/scripts/apache2-httpd.include.conf zzz_otobo.conf`
 * `sudo a2ensite zzz_otobo.conf`
-* `mysql -u  root -p -e "drop database otobo"`
-* `mysql -u  root -p -e "drop user otobo@localhost"`
+* `mysql -u  root -p -e "drop database otobo"`   **ATTENTION: is important date deleted?**
+* `mysql -u  root -p -e "drop user otobo@localhost"`  **ATTENTION: is important date deleted?**
 * `sudo service apache2 start`
 * `cd ~/devel/OTOBO/otobo`
 * `bin/docker/quick_install.pl`   unless installer.pl should be tested, the script is not really Docker specific
