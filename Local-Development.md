@@ -36,7 +36,6 @@ In the commands we use the branch **rel-10_1**, but any other branch should work
 
 Activate Selenium testing in _Kernel/Config.pm_.
 
-
 >     # activate Selenium tests if the the host is available
 >     $Self->{'SeleniumTestsConfig'} = {
 >         remote_server_addr  => '127.0.0.1',
@@ -53,14 +52,13 @@ Watch the browser with Remina: localhost/secret.
 
 ## The web browser needs some sample files for running the tests.`
 
-`# create the target dir in the selenium container`
+Create the target dir in the selenium container:
 `docker exec otobo_selenium sudo mkdir -p /opt/otobo/scripts/test`
-`docker exec otobo_selenium sudo chown seluser:seluser /opt/otobo`
 
-`# copy the files`
+Copy the files:
 `docker cp scripts/test/sample otobo_selenium:/opt/otobo/scripts/test`
 
-`# make sure that the copied files are readable by seluser`
+Make sure that the copied files are readable by seluser:
 `docker exec otobo_selenium sudo chown -R seluser:seluser /opt/otobo`
 
 # run the test suite
