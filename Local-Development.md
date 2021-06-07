@@ -49,7 +49,7 @@ Start a Docker container with Chrome. 4444 is the port for remote controlling. 7
 
 `docker run -d --name otobo_selenium -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome:latest`
 
-Watch the browser with Remina: localhost/secret.
+Watch the browser with Remina: localhost/secret. **This does not work for me. Some setup issue???**
 
 ## The web browser needs some sample files for running the tests.`
 
