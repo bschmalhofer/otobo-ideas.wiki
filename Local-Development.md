@@ -34,9 +34,10 @@ In the commands we use the branch **rel-10_1**, but any other branch should work
 
 # Set up and launch a remote controllable Chrome browser
 
-Activate Selenium testing in _Kernel/Config.pm_.
+Activate Selenium testing in _Kernel/Config.pm_. For [HOSTNAME] insert the hostname of your host. _localhost_ does not work because the remote controlled web browser is running in a Docker container.
 
 >     # activate Selenium tests if the the host is available
+>     $Self->{'TestHTTPHostname'}    = q{[HOSTNAME]};
 >     $Self->{'SeleniumTestsConfig'} = {
 >         remote_server_addr  => '127.0.0.1',
 >         port                => '4444',
