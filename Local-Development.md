@@ -36,15 +36,15 @@ In the commands we use the branch **rel-10_1**, but any other branch should work
 
 Activate Selenium testing in _Kernel/Config.pm_.
 
-`
-    # activate Selenium tests if the the host is available
-    $Self->{'SeleniumTestsConfig'} = {
-        remote_server_addr  => '127.0.0.1',
-        port                => '4444',
-        browser_name        => 'chrome',
-        platform            => 'ANY',
-    };
-`
+
+>     # activate Selenium tests if the the host is available
+>     $Self->{'SeleniumTestsConfig'} = {
+>         remote_server_addr  => '127.0.0.1',
+>         port                => '4444',
+>         browser_name        => 'chrome',
+>         platform            => 'ANY',
+>     };
+
 Start a Docker container with Chrome. 4444 is the port for remote controlling. 7900 is for VNC. 
 
 `docker run -d --name otobo_selenium -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome:latest`
