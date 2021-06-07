@@ -31,28 +31,38 @@ In the commands we use the branch **rel-10_1**, but any other branch should work
 * `bin/docker/quick_install.pl`   unless installer.pl should be tested, the script is not really Docker specific
 * Try initial login based on the output.
 
-# Launch and setup Chrome
+# Set up and launch a remote controllable Chrome browser
 
-TODO
+Activate Selenium testing in _Kernel/Config.pm_.
 
-`# The webbrowser needs some sample files for running the tests.`
+`    
+    # activate Selenium tests if the the host is available`
+    $Self->{'SeleniumTestsConfig'} = {
+        remote_server_addr  => '127.0.0.1',
+        check_server_addr   => 1,                 # skip test when remote_server_addr can't be resolved via DNS
+        port                => '4444',
+        browser_name        => 'chrome',
+        platform            => 'ANY',
+    };
+`
+Start a Docker container with Chrome. 4444 is the port for remote controlling. 7900 is for VNC. 
+TODO: give a sensible name.
 
-`# copy the needed files from the web container`
-`mkdir -p tmp/scripts/test`
-`docker cp otobo_web_1:/opt/otobo/scripts/test/sample tmp/scripts/test`
+`docker run -d -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome:latest`
+
+Watch the browser with Remina: localhost/secret.
+
+## The web browser needs some sample files for running the tests.`
 
 `# create the target dir in the selenium container`
-`docker exec otobo_selenium-chrome_1 sudo mkdir /opt/otobo`
-`docker exec otobo_selenium-chrome_1 sudo chown seluser:seluser /opt/otobo`
+`docker exec 360bf3074e14 sudo mkdir -p /opt/otobo/scripts/test`
+`docker exec 360bf3074e14 sudo chown seluser:seluser /opt/otobo`
 
 `# copy the files`
-`docker cp tmp/scripts otobo_selenium-chrome_1:/opt/otobo`
+`docker cp scripts/test/sample 360bf3074e14:/opt/otobo/scripts/test`
 
 `# make sure that the copied files are readable by seluser`
-`docker exec otobo_selenium-chrome_1 sudo chown -R seluser:seluser /opt/otobo`
-
-`# clean up`
-`rm -rf tmp`
+`docker exec 360bf3074e14 sudo chown -R seluser:seluser /opt/otobo`
 
 # run the test suite
 
