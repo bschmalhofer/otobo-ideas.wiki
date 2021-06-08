@@ -11,13 +11,6 @@ In the commands we use the branch **rel-10_1**, but any other branch should work
 * `mkdir ~/devel/OTOBO`
 * `cd !$`
 * `git clone https://github.com/RotherOSS/otobo`
-* `cd ~/devel/OTOBO/otobo`
-* `git checkout rel-10_1`
-* `sudo service apache2 stop`
-* `sudo bin/otobo.SetPermissions.pl --otobo-user=$USER`  for development I want to avoid having to switch to _otobo_
-* `rm Kernel/Config/Files/ZZZ*.pm`
-* `cp Kernel/Config.pm.dist Kernel/Config.pm`
-* `bin/otobo.CheckSum.pl -a create`    # there is an UnitTest for that
 * `cd /opt`
 * `sudo rm -rf otobo`   **ATTENTION: is important data deleted?**  Should be fine when /opt/otobo already is a symlink.
 * `sudo ln -s ~/devel/OTOBO/otobo`
@@ -25,19 +18,16 @@ In the commands we use the branch **rel-10_1**, but any other branch should work
 * `cd /etc/apache2/sites-available`
 * `sudo ln -s ~/devel/OTOBO/otobo/scripts/apache2-httpd.include.conf zzz_otobo.conf`
 * `sudo a2ensite zzz_otobo.conf`
-* `mysql -u  root -p -e "drop database otobo"`   **ATTENTION: is important data deleted?**
-* `mysql -u  root -p -e "drop user otobo@localhost"`  **ATTENTION: is important data deleted?**
-* `sudo service apache2 start`
+
+# Restarting on a clean slate
+
 * `cd ~/devel/OTOBO/otobo`
-* `bin/docker/quick_install.pl`   unless installer.pl should be tested, the script is not really Docker specific
-* Try initial login based on the output.
-
-# Set up and launch a remote controllable Chrome browser
-
-Activate Selenium testing in _Kernel/Config.pm_. For [HOSTNAME] insert the hostname of your host. If the hostname does not work, try the IP-Address. _localhost_ does not work because the remote controlled web browser is running in a Docker container.
-
-Add the following to _Kernel/Config.pm_:
-
+* `git checkout rel-10_1`
+* `sudo service apache2 stop`
+* `sudo bin/otobo.SetPermissions.pl --otobo-user=$USER`  for development I want to avoid having to switch to _otobo_
+* `rm Kernel/Config/Files/ZZZ*.pm`
+* `cp Kernel/Config.pm.dist Kernel/Config.pm`
+* Add the following to _Kernel/Config.pm_:
 >     # activate Selenium tests if the the host is available
 >     $Self->{'TestHTTPHostname'}    = q{[HOSTNAME]};
 >     $Self->{'SeleniumTestsConfig'} = {
@@ -46,6 +36,19 @@ Add the following to _Kernel/Config.pm_:
 >         browser_name        => 'chrome',
 >         platform            => 'ANY',
 >     };
+* `bin/otobo.CheckSum.pl -a create`    # there is an UnitTest for that
+* `mysql -u  root -p -e "drop database otobo"`   **ATTENTION: is important data deleted?**
+* `mysql -u  root -p -e "drop user otobo@'%'"`  **ATTENTION: is important data deleted?** when quick_setup was used before
+* `mysql -u  root -p -e "drop user otobo@localhost"`  **ATTENTION: is important data deleted?** when installer.pl was used before
+* `sudo service apache2 start`
+* `bin/docker/quick_setup.pl`   unless installer.pl should be tested, the script is not really Docker specific
+* Try initial login based on the output.
+
+# Set up and launch a remote controllable Chrome browser
+
+Activate Selenium testing in _Kernel/Config.pm_. For [HOSTNAME] insert the hostname of your host. If the hostname does not work, try the IP-Address. _localhost_ does not work because the remote controlled web browser is running in a Docker container.
+
+
 
 Start a Docker container with Chrome. 4444 is the port for remote controlling. 7900 is for VNC. 
 
