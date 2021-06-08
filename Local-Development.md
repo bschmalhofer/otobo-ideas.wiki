@@ -73,6 +73,8 @@ Make sure that the copied files are readable by seluser:
 # run the test suite
 
 * `bin/docker/run_test_suite.sh`  script is not really Docker specific
+* `ls -lrt prove_*`  for getting the latest report file
+* `wc -l prove_10.1.x_2021-06-08-151632_.out  ; grep '^not ok ' prove_10.1.x_2021-06-08-151632_.out  | grep -v -c '# TODO'` adapt the name
 
 
 
