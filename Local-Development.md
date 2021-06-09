@@ -25,8 +25,8 @@ In the commands we use the branch **rel-10_1**, but any other branch should work
 * `git checkout rel-10_1`
 * `sudo service apache2 stop`
 * `sudo bin/otobo.SetPermissions.pl --otobo-user=$USER`  for development I want to avoid having to switch to _otobo_
-* `rm Kernel/Config/Files/ZZZ*.pm`
-* `cp Kernel/Config.pm.dist Kernel/Config.pm`
+* `rm -rf Kernel/Config/Files/ZZZ*.pm var/article/*`
+* `cp --backup Kernel/Config.pm.dist Kernel/Config.pm`
 * Add the following to _Kernel/Config.pm_:
 >     # activate Selenium tests if the the host is available
 >     $Self->{'TestHTTPHostname'}    = q{[HOSTNAME]};
@@ -41,7 +41,7 @@ In the commands we use the branch **rel-10_1**, but any other branch should work
 * `mysql -u  root -p -e "drop user otobo@'%'"`  **ATTENTION: is important data deleted?** when quick_setup was used before
 * `mysql -u  root -p -e "drop user otobo@localhost"`  **ATTENTION: is important data deleted?** when installer.pl was used before
 * `sudo service apache2 start`
-* `bin/docker/quick_setup.pl`   unless installer.pl should be tested, the script is not really Docker specific
+* `bin/docker/quick_setup.pl --db-password YOUR_ROOT_DB_PASSWORD`   unless installer.pl should be tested, the script is not really Docker specific
 * Try initial login based on the output.
 
 # Set up and launch a remote controllable Chrome browser
