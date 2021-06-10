@@ -55,7 +55,7 @@ Start a Docker container with Chrome. 4444 is the port for remote controlling. 7
 * `docker ps`
 * `docker stop otobo_selenium`  in case otobo_selenium is still up
 * `docker container rm otobo_selenium`  in case otobo_selenium is still up
-* `docker run -d --name otobo_selenium -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome-debug:3`
+* `docker run -d --name otobo_selenium -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome-debug:3.141.59-20210422` 3.141.59-20210607 has issues
 
 Watch the browser with Remina: localhost/secret. **This does not work for me. Some setup issue???**
 
