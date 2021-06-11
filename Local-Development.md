@@ -55,10 +55,8 @@ Activate Selenium testing in _Kernel/Config.pm_. For [HOSTNAME] insert the hostn
 
 Start a Docker container with Chrome. 4444 is the port for remote controlling. 7900 is for VNC. 
 
-* `docker ps`
-* `docker stop otobo_selenium`  in case otobo_selenium is still up
-* `docker container rm otobo_selenium`  because we want to reuse the name
-* `docker run -d --name otobo_selenium -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome-debug:3.141.59-20210422` 3.141.59-20210607 has issues
+* `docker ps` do nothing of otobo_selenium is already up
+* otherwise: `docker run -d --rm --name otobo_selenium -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome-debug:3.141.59-20210422` 3.141.59-20210607 has issues, autoremove when stopped
 
 Watch the browser with Remina: localhost/secret. **This does not work for me. Some setup issue???**
 
