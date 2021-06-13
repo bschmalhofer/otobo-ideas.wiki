@@ -26,6 +26,7 @@ Commands for both, the initial setup and for starting over.
 
 * `cd ~/devel/OTOBO/otobo` the git sandbox 
 * `git checkout rel-10_1` or whatever branch is interestting
+* `apachectl -M | grep mpm` mpm_prefork is recommended
 * `sudo service apache2 stop`
 * `sudo bin/otobo.SetPermissions.pl --otobo-user=$USER`  for development I want to avoid having to switch to _otobo_
 * `rm -rf Kernel/Config/Files/ZZZ*.pm var/article/*`
