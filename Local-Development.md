@@ -19,6 +19,7 @@ In the sample commands we use the branch **rel-10_1**, but any other branch shou
 * `cd /etc/apache2/sites-available`
 * `sudo ln -s ~/devel/OTOBO/otobo/scripts/apache2-httpd.include.conf zzz_otobo.conf`
 * `sudo a2ensite zzz_otobo.conf`
+* `apachectl -M | grep mpm` mpm_prefork is recommended
 
 # Restarting on a clean slate
 
@@ -26,12 +27,14 @@ Commands for both, the initial setup and for starting over.
 
 * `cd ~/devel/OTOBO/otobo` the git sandbox 
 * `git checkout rel-10_1` or whatever branch is interestting
-* `apachectl -M | grep mpm` mpm_prefork is recommended
+
 * `sudo service apache2 stop`
 * `sudo bin/otobo.SetPermissions.pl --otobo-user=$USER`  for development I want to avoid having to switch to _otobo_
 * `rm -rf Kernel/Config/Files/ZZZ*.pm var/article/*`
 * `cp --backup Kernel/Config.pm.dist Kernel/Config.pm`   # skip this and the next step if nothing has changed
-* Add the following to _Kernel/Config.pm_:
+*  Activate Selenium testing in _Kernel/Config.pm_. For [HOSTNAME] insert the hostname of your host. If the hostname does not work, 
+   try the   IP-Address. _localhost_ does not work because the remote controlled web browser is running in a Docker container.
+   Add the following to _Kernel/Config.pm_:
 >     # activate Selenium tests if the the host is available
 >     $Self->{'TestHTTPHostname'}    = q{[HOSTNAME]};
 >     $Self->{'SeleniumTestsConfig'} = {
@@ -49,10 +52,6 @@ Commands for both, the initial setup and for starting over.
 * Try initial login based on the output.
 
 # Set up and launch a remote controllable Chrome browser
-
-Activate Selenium testing in _Kernel/Config.pm_. For [HOSTNAME] insert the hostname of your host. If the hostname does not work, try the IP-Address. _localhost_ does not work because the remote controlled web browser is running in a Docker container.
-
-
 
 Start a Docker container with Chrome. 4444 is the port for remote controlling. 7900 is for VNC. 
 
