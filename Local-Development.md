@@ -55,7 +55,7 @@ Commands for both, the initial setup and for starting over.
 
 Start a Docker container with Chrome. 4444 is the port for remote controlling. 7900 is for VNC. 
 
-* `docker ps` do nothing of otobo_selenium is already up
+* `docker ps` do nothing if otobo_selenium is already up
 * otherwise: `docker run -d --rm --name otobo_selenium -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome-debug:3.141.59-20210422` 3.141.59-20210607 has issues, autoremove when stopped
 
 Watch the browser with Remina: localhost/secret. **This does not work for me. Some setup issue???**
