@@ -1,4 +1,4 @@
-This page contains notes on how to set up a local development environment. This includes how to run the test suite.
+This page contains notes on how to set up a local development environment. This includes how to run the test suite. The OTOBO web app runs under Apache 2.4.
 
 # Create a regular installation
 
@@ -7,7 +7,7 @@ Follow the instructions from https://doc.otobo.org/manual/installation/stable/en
 
 # Switch to a devel installation
 
-In the sample commands we use the branch **rel-10_1**, but any other branch should work the same way. The OS is Ubuntu 20.04. Assuming that git has already been set up.
+In the sample commands we use the branch **rel-10_1**, but any other branch should work the same way. The OS is Ubuntu 20.04. We assume that git has already been set up.
 
 * `mkdir ~/devel/OTOBO` arbitrarily
 * `cd !$`
@@ -26,8 +26,7 @@ In the sample commands we use the branch **rel-10_1**, but any other branch shou
 Commands for both, the initial setup and for starting over.
 
 * `cd ~/devel/OTOBO/otobo` the git sandbox 
-* `git checkout rel-10_1` or whatever branch is interestting
-
+* `git checkout rel-10_1` or whatever branch is of interest
 * `sudo service apache2 stop`
 * `sudo bin/otobo.SetPermissions.pl --otobo-user=$USER`  for development I want to avoid having to switch to _otobo_
 * `rm -rf Kernel/Config/Files/ZZZ*.pm var/article/*`
@@ -49,37 +48,20 @@ Commands for both, the initial setup and for starting over.
 * `mysql -u  root -p -e "drop user otobo@localhost"`  **ATTENTION: is important data deleted?** when installer.pl was used before
 * `sudo service apache2 start`
 * `bin/docker/quick_setup.pl --db-password YOUR_ROOT_DB_PASSWORD`   unless installer.pl should be tested, the script is not really Docker specific, TODO: interactive input of the password
-* Try initial login based on the output.
+* Try initial login based on the output of the last command.
 
 # Set up and launch a remote controllable Chrome browser
 
 Start a Docker container with Chrome. 4444 is the port for remote controlling. 7900 is for VNC. 
 
 * `docker ps` do nothing if otobo_selenium is already up
-* otherwise: `docker run -d --rm --name otobo_selenium -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm selenium/standalone-chrome-debug:3.141.59-20210422` 3.141.59-20210607 has issues, autoremove when stopped
+* otherwise: `docker run -d --rm --name otobo_selenium -p 4444:4444 -p 7900:7900 -v /dev/shm:/dev/shm otobo-selenium-chrome:local-10.0.x`
 
 Watch the browser with Remina: localhost/secret. **This does not work for me. Some setup issue???**
-
-## The web browser needs some sample files for running the tests.`
-
-Create the target dir in the selenium container:
-`docker exec otobo_selenium sudo mkdir -p /opt/otobo/scripts/test`
-
-Copy the files:
-`docker cp scripts/test/sample otobo_selenium:/opt/otobo/scripts/test`
-
-Make sure that the copied files are readable by seluser:
-`docker exec otobo_selenium sudo chown -R seluser:seluser /opt/otobo`
 
 # run the test suite
 
 * `bin/docker/run_test_suite.sh`  script is not really Docker specific
 * open up a new console, screen is your friend
 * `ls -lrt prove_*`  for getting the latest report file
-* `wc -l prove_10.1.x_2021-06-08-151632_.out  ; grep '^not ok ' prove_10.1.x_2021-06-08-151632_.out  | grep -v -c '# TODO'` adapt the name
-
-
-
-
-
-
+* `wc -l prove_10.1.x_2021-06-08-151632_.out  ; grep '^not ok ' prove_10.1.x_2021-06-08-151632_.out  | grep -v -c '# TODO' ; ps waux | grep perl` adapt the name of the logfile
