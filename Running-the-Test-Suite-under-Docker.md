@@ -67,7 +67,6 @@ Some extra flexibility can be earned by creating _.env_ from a customized templa
 
 The services should be running now, but we still need to do some setup before the test scripts can run.
 
-* `./scripts/devel/prepare_selenium_container.sh`    workaround so that Chrome has access to sample data
 * `docker exec -t otobo_web_1 bash -c "rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password XXXX --http-port 81"`
     * port is 81 because that value was set in _.env_
     * replace the DB password with the value from _.env_
