@@ -52,12 +52,12 @@ Commands for both, the initial setup and for starting over.
 
 # Set up and launch a remote controllable Chrome browser
 
-Start a Docker container with Chrome called _otobo-selenium_.
+Start a Docker container with Chrome called _otobo_selenium-chrome_. The used image is https://hub.docker.com/layers/rotheross/otobo-selenium-chrome/latest/images/sha256-0eaa4c03207afcfd7a0116626f21bf7086e1abd088acde4d4f530b3304442d01?context=repo.
 4444 is the port for remote controlling. 7900 is for VNC. 
-The script currently uses a local build of the otobo-selenium-chrome image. Build it with _bin/docker/build_docker_images.sh_.
-**Note that the script is not really tested yet.**
 
-* `bin/devel/start_selenium_chrome_server.sh`
+* `bin/devel/run_selenium-chrome.sh`    build a container and start it
+* `bin/devel/stop_selenium-chrome.sh`   stop a container and remove it 
+
 
 Watch the browser with Remina: localhost/secret. **This does not work for me. Some setup issue???**
 
