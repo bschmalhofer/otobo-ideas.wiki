@@ -55,8 +55,7 @@ Commands for both, the initial setup and for starting over.
 Start a Docker container with Chrome called _otobo_selenium-chrome_. The used image is https://hub.docker.com/layers/rotheross/otobo-selenium-chrome/latest/images/sha256-0eaa4c03207afcfd7a0116626f21bf7086e1abd088acde4d4f530b3304442d01?context=repo.
 4444 is the port for remote controlling. 7900 is for VNC. 
 
-* `bin/devel/run_selenium-chrome.sh`    build a container and start it
-* `bin/devel/stop_selenium-chrome.sh`   stop a container and remove it 
+* `bin/devel/run_selenium-chrome.sh`    build a container from the image and start it
 
 
 Watch the browser with Remina: localhost/secret. **This does not work for me. Some setup issue???**
@@ -67,3 +66,7 @@ Watch the browser with Remina: localhost/secret. **This does not work for me. So
 * open up a new console, screen is your friend
 * `ls -lrt prove_*`  for getting the latest report file
 * `wc -l prove_10.1.x_2021-06-08-151632_.out  ; grep '^not ok ' prove_10.1.x_2021-06-08-151632_.out  | grep -v -c '# TODO' ; ps waux | grep perl` adapt the name of the logfile
+
+# get rid of the still running Selenium container
+
+* `bin/devel/stop_selenium-chrome.sh`   stop the running container and remove it 
