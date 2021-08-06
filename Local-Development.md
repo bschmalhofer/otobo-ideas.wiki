@@ -29,7 +29,7 @@ Commands for both, the initial setup and for starting over.
 * `git checkout rel-10_1` or whatever branch is of interest
 * `sudo service apache2 stop`
 * `sudo bin/otobo.SetPermissions.pl --otobo-user=$USER`  for development I want to avoid having to switch to _otobo_
-* `rm -rf Kernel/Config/Files/ZZZ*.pm var/article/*`
+* `rm -rf Kernel/Config/Files/ZZZ*.pm var/article/* var/tmp/*`
 * `cp --backup Kernel/Config.pm.dist Kernel/Config.pm`   # skip this and the next step if nothing has changed
 *  Activate Selenium testing in _Kernel/Config.pm_. For [HOSTNAME] insert the hostname of your host. If the hostname does not work, 
    try the   IP-Address. _localhost_ does not work because the remote controlled web browser is running in a Docker container.
