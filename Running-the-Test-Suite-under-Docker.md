@@ -94,6 +94,7 @@ Sometimes everyting becomes messed up. Services don't shut down or start up prop
 * sudo rm -f /var/lib/docker/network/files/local-kv.db
 * sudo service docker stop
 
+See https://stackoverflow.com/questions/39130263/docker-proxy-using-port-when-no-containers-are-running?utm_source=pocket_mylist
 
 ## TODO:
 
