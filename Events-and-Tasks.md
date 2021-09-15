@@ -26,7 +26,7 @@ A pipeline is attached to an object. That pipeline is handled when that object i
 
 ### Special purpose Daemon modules
 
-An example is Kernel::System::Daemon::DaemonModules::SystemConfigurationSyncManager' 
+An example is `Kernel::System::Daemon::DaemonModules::SystemConfigurationSyncManager`.
 
 # Resources
 
