@@ -8,7 +8,7 @@ These a registered modules that run in the web server process right after an eve
 
 ## Asynchronous events
 
-A pipeline is attached to an object. That pipeline is handled when that object is destroyed.
+A pipeline is attached to an object. That pipeline is handled when that object is destroyed.Keep in mind that e.g. a Kernel::System::Ticket object does not represent a ticket, but a library that deals with tickets.
 
 ### Explicit DESTROY method
 
