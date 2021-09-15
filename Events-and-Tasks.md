@@ -1,4 +1,4 @@
-# Events in OTOBO 10.0
+# Events and Tasks in OTOBO 10.0
 
 OTOBO has a bewildering number of ways of handling events. Here is an attempt to list them.
 
