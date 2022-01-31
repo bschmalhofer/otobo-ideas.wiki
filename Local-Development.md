@@ -19,6 +19,7 @@ In the sample commands we use the branch **rel-10_1**, but any other branch shou
 * `cd /etc/apache2/sites-available`
 * `sudo ln -s ~/devel/OTOBO/otobo/scripts/apache2-httpd.include.conf zzz_otobo.conf`
 * `sudo a2ensite zzz_otobo.conf`
+* check with `sudo a2query -s`
 * `apachectl -M | grep mpm` mpm_prefork is recommended
 
 # Restarting on a clean slate
@@ -28,7 +29,7 @@ Commands for both, the initial setup and for starting over.
 * `cd ~/devel/OTOBO/otobo` the git sandbox 
 * `git checkout rel-10_1` or whatever branch is of interest
 * `sudo service apache2 stop`
-* `sudo bin/otobo.SetPermissions.pl --otobo-user=$USER`  for development I want to avoid having to switch to _otobo_
+* `sudo bin/otobo.SetPermissions.pl --otobo-user=$USER` for development I want to avoid having to switch to _otobo_
 * `rm -rf Kernel/Config/Files/ZZZ*.pm var/article/* var/tmp/*`
 * `cp --backup Kernel/Config.pm.dist Kernel/Config.pm`   # skip this and the next step if nothing has changed
 *  Activate Selenium testing in _Kernel/Config.pm_. For [HOSTNAME] insert the hostname of your host. If the hostname does not work, 
@@ -48,7 +49,7 @@ Commands for both, the initial setup and for starting over.
 * `mysql -u  root -p -e "drop user otobo@localhost"`  **ATTENTION: is important data deleted?** when installer.pl was used before
 * `sudo service apache2 start`
 * `bin/docker/quick_setup.pl --db-password YOUR_ROOT_DB_PASSWORD`   unless installer.pl should be tested, the script is not really Docker specific, TODO: interactive input of the password
-* Try initial login based on the output of the last command.
+* As a santiy check, try to log in based on the output of the last command.
 
 # Set up and launch a remote controllable Chrome browser
 
