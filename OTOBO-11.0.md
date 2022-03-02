@@ -27,6 +27,7 @@ Look for low hanging fruit.
 * https://github.com/RotherOSS/otobo/issues/129
 * https://github.com/RotherOSS/otobo/issues/1617
 * https://github.com/RotherOSS/otobo/issues/1628
+* Activate more Perl::Critic policies
 
 ## Related to _otobo.psgi_ and Apache config
 
