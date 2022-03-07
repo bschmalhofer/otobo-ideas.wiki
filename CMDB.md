@@ -16,6 +16,7 @@ See https://github.com/RotherOSS/ITSMCore. Table _cip_allocate_ .
 
 See https://github.com/RotherOSS/ITSMConfigurationManagement. Table _configitem_ , _configitem_definition_ ,_configitem_version_, _configitem_counter_, _configitem_history_type_, _configitem_history_ 
 
+
 ### Dependencies between configuration items
 
 Linking is done with the OTOBO core tables _link_type_, _link_state_, _link_object_, _link_relation_.
@@ -24,8 +25,28 @@ Additionally there are object specific event handlers that are called during lin
 
 In OTRS 7 there are CI References. Are the same tables used there?
 
+## Other implementations of CMDBs
+
+- i-doit: https://www.i-doit.com/i-doit/
+- BMC: https://www.bmc.com/it-solutions/bmc-helix-cmdb.html
+- iTop https://www.combodo.com/itop-193
+- Ralph: https://ralph.allegro.tech/
+- CMDBuild: https://www.cmdbuild.org/en
+- Snipe-IT https://snipeitapp.com/
+- DATAGERRY https://datagerry.com/
+- ServiceNow https://www.servicenow.com/products/servicenow-platform/configuration-management-database.html
+
 ## Ideas
 
 ### direct linking of configuration items
 
 The SQL could become less dynamic.
+
+### federated data
+
+Talk to other systems.
+
+### REST Interface
+
+Sprinkle in some OpenAPI
+
