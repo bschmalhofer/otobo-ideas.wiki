@@ -23,3 +23,9 @@ Linking is done with the OTOBO core tables _link_type_, _link_state_, _link_obje
 Additionally there are object specific event handlers that are called during linking.
 
 In OTRS 7 there are CI References. Are the same tables used there?
+
+## Ideas
+
+### direct linking of configuration items
+
+The SQL could become less dynamic.
