@@ -50,3 +50,6 @@ Talk to other systems.
 
 Sprinkle in some OpenAPI
 
+### RDF
+
+Going semantic would break with tradition.
