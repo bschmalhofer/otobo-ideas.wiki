@@ -44,7 +44,7 @@ The SQL could become less dynamic.
 
 ### federated data
 
-Talk to other systems.
+Talk to other systems. See https://www.dmtf.org/standards/cmdbf.
 
 ### REST Interface
 
