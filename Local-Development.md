@@ -3,7 +3,7 @@ This page contains notes on how to set up a local development environment. This 
 # Create a regular installation
 
 Start with creating a regular installation. This assures that the requirements, including the database server, are met.
-Follow the instructions from https://doc.otobo.org/manual/installation/stable/en/content/index.html up to step 9, the initial login. 
+Follow the instructions from https://doc.otobo.org/manual/installation/10.1/en/content/index.html up to step 9, the initial login. 
 
 # Switch to a devel installation
 
