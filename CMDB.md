@@ -31,12 +31,13 @@ In OTRS 7 there are CI References. Are the same tables used there?
 
 - <https://www.i-doit.com/i-doit/>
 - Some sources claimed that i-doit is open source, but <https://kb.i-doit.com/display/de/Lizenz+einspielen>
-- Database-Model: https://kb.i-doit.com/display/de/Datenbank-Modell 
-  - looks like each category has its own table
+- Database schema: https://kb.i-doit.com/display/de/Datenbank-Modell 
+  - generic tables for categories but also some very specific tables
   - that is good for type safety, and might have good performance
   - but OTOBO aims to be more generic, no 'CREATE TABLE' for new categories
 
-### 
+### Others
+
 - BMC: https://www.bmc.com/it-solutions/bmc-helix-cmdb.html
 - iTop https://www.combodo.com/itop-193
 - Ralph: https://ralph.allegro.tech/
