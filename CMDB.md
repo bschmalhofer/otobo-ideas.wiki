@@ -48,6 +48,7 @@ In OTRS 7 there are CI References. Are the same tables used there?
 - finally with code on Github: https://github.com/Combodo/iTop
 - database tables seem to be generated from metadata of classes
 - reminds me a bit of OTOBO
+- has an object query language: https://www.itophub.io/wiki/page?id=latest%3Aoql%3Astart/
 
 ### Others
 
