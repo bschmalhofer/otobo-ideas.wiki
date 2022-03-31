@@ -51,6 +51,10 @@ In OTRS 7 there are CI References. Are the same tables used there?
 - DATAGERRY https://datagerry.com/
 - ServiceNow https://www.servicenow.com/products/servicenow-platform/configuration-management-database.html
 
+## Standards
+
+- https://en.wikipedia.org/wiki/Common_Information_Model_(computing)
+
 ## Ideas
 
 ### direct linking of configuration items
