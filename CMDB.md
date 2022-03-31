@@ -87,6 +87,12 @@ In OTRS 7 there are CI References. Are the same tables used there?
 - https://www.youtube.com/watch?v=0i-6VOHa2dg
 - likely also dynamic tables
 
+### versio.io
+
+- https://www.versio.io/index.html
+- with history of CI
+- claims to be different
+
 ### Others
 
 - there are many others
