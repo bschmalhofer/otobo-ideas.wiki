@@ -129,6 +129,7 @@ Sprinkle in some OpenAPI
 ### JSON in relational DBs
 
 - https://dev.mysql.com/doc/refman/8.0/en/json.html
+- https://dev.mysql.com/doc/refman/8.0/en/json-validation-functions.html
 - PostgresSQL likely has besser JSON support
 - MongoDB, non-relational
 - Not sure about JSON schema
