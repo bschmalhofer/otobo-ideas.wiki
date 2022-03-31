@@ -91,6 +91,8 @@ The SQL could become less dynamic.
 
 Sprinkle in some OpenAPI
 
+### GIS
+
 ### RDF
 
 Going semantic would break with tradition.
