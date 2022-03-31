@@ -50,6 +50,12 @@ In OTRS 7 there are CI References. Are the same tables used there?
 - reminds me a bit of OTOBO
 - has an object query language: https://www.itophub.io/wiki/page?id=latest%3Aoql%3Astart/
 
+### Ralph
+
+- https://ralph.allegro.tech/
+- https://github.com/allegro/ralph/
+- Database schema presumably created from class metadata
+
 ### Others
 
 - Ralph: https://ralph.allegro.tech/
