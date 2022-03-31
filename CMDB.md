@@ -104,6 +104,11 @@ In OTRS 7 there are CI References. Are the same tables used there?
 
 The SQL could become less dynamic.
 
+### Semantic Data Graph
+
+- https://www.linkedin.com/pulse/semantic-data-graphs-nosql-technologies-replace-your-painful-guerino/
+- back to JSON storage
+
 ### loader classes for syncing
 
 ### DBIx::Class
