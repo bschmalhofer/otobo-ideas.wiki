@@ -62,6 +62,7 @@ In OTRS 7 there are CI References. Are the same tables used there?
 - https://github.com/jzinedine/CMDBuild
 - https://www.cmdbuild.org/en/project/features/database-modeling
 - looks nice too
+- seems to be another dynamic database schema
 
 ### Others
 
