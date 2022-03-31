@@ -41,10 +41,9 @@ In OTRS 7 there are CI References. Are the same tables used there?
 - https://docs.bmc.com/docs/ac1911/cmdb-architecture-896324863.html
 - I like emphasis on federation and data reconciliation
 
-
-
 ### iTop
 
+- https://de.wikipedia.org/wiki/ITop
 - https://www.combodo.com/itop-193
 - finally with code on Github: https://github.com/Combodo/iTop
 - database tables seem to be generated from metadata of classes
