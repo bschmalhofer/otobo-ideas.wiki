@@ -36,9 +36,14 @@ In OTRS 7 there are CI References. Are the same tables used there?
   - that is good for type safety, and might have good performance
   - but OTOBO aims to be more generic, no 'CREATE TABLE' for new categories
 
+### BMC Helix CMDB
+
+- https://www.bmc.com/it-solutions/bmc-helix-cmdb.html
+- https://docs.bmc.com/docs/ac1911/cmdb-architecture-896324863.html
+- I like emphasis on federation and data reconciliation
+
 ### Others
 
-- BMC: https://www.bmc.com/it-solutions/bmc-helix-cmdb.html
 - iTop https://www.combodo.com/itop-193
 - Ralph: https://ralph.allegro.tech/
 - CMDBuild: https://www.cmdbuild.org/en
