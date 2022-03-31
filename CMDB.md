@@ -92,6 +92,7 @@ In OTRS 7 there are CI References. Are the same tables used there?
 - https://www.versio.io/index.html
 - with history of CI
 - claims to be different
+- data stored interally as JSON: https://www.versio.io/versio-io-news-20200713-configuration-item-and-asset-design-guidelines-cmdb-eam.html
 
 ### Others
 
