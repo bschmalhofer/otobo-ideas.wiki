@@ -58,7 +58,6 @@ In OTRS 7 there are CI References. Are the same tables used there?
 
 ### Others
 
-- Ralph: https://ralph.allegro.tech/
 - CMDBuild: https://www.cmdbuild.org/en
 - Snipe-IT https://snipeitapp.com/
 - DATAGERRY https://datagerry.com/
@@ -67,6 +66,7 @@ In OTRS 7 there are CI References. Are the same tables used there?
 ## Standards
 
 - https://en.wikipedia.org/wiki/Common_Information_Model_(computing)
+- Talk to other systems. See https://www.dmtf.org/standards/cmdbf
 
 ## Ideas
 
@@ -74,9 +74,11 @@ In OTRS 7 there are CI References. Are the same tables used there?
 
 The SQL could become less dynamic.
 
-### federated data
+### loader classes for syncing
 
-Talk to other systems. See https://www.dmtf.org/standards/cmdbf.
+### DBIx::Class
+
+- in case dynamic tables are wanted
 
 ### REST Interface
 
