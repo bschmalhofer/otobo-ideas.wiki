@@ -56,9 +56,15 @@ In OTRS 7 there are CI References. Are the same tables used there?
 - https://github.com/allegro/ralph/
 - Database schema presumably created from class metadata
 
+### CMDBBuild
+
+- https://www.cmdbuild.org/en
+- https://github.com/jzinedine/CMDBuild
+- https://www.cmdbuild.org/en/project/features/database-modeling
+- looks nice too
+
 ### Others
 
-- CMDBuild: https://www.cmdbuild.org/en
 - Snipe-IT https://snipeitapp.com/
 - DATAGERRY https://datagerry.com/
 - ServiceNow https://www.servicenow.com/products/servicenow-platform/configuration-management-database.html
