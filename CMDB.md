@@ -2,7 +2,7 @@
 
 CMDB stands for configuration management database, that is a database of configuration items.
 
-## Implementation
+## Current Implementation in OTOBO
 
 ### General Catalog
 
@@ -105,28 +105,32 @@ In OTRS 7 there are CI References. Are the same tables used there?
 - https://en.wikipedia.org/wiki/Common_Information_Model_(computing)
 - Talk to other systems. See https://www.dmtf.org/standards/cmdbf
 
-## Ideas
+# Frameworks for data aggregation
 
-### direct linking of configuration items
+TODO: what is the state of the art?
+
+# Ideas
+
+## direct linking of configuration items
 
 The SQL could become less dynamic.
 
-### Semantic Data Graph
+## Semantic Data Graph
 
 - https://www.linkedin.com/pulse/semantic-data-graphs-nosql-technologies-replace-your-painful-guerino/
 - back to JSON storage
 
-### loader classes for syncing
+## loader classes for syncing
 
-### DBIx::Class
+## DBIx::Class
 
 - in case dynamic tables are wanted
 
-### REST Interface
+## REST Interface
 
 Sprinkle in some OpenAPI
 
-### JSON in relational DBs
+## JSON in relational DBs
 
 - https://dev.mysql.com/doc/refman/8.0/en/json.html
 - https://dev.mysql.com/doc/refman/8.0/en/json-validation-functions.html
@@ -134,8 +138,10 @@ Sprinkle in some OpenAPI
 - MongoDB, non-relational
 - Not sure about JSON schema
 
-### GIS
+## GIS
 
-### RDF
+## RDF
 
 Going semantic would break with tradition.
+
+## Use an existing framework for data aggregation
