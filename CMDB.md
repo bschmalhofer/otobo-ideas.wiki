@@ -107,7 +107,22 @@ In OTRS 7 there are CI References. Are the same tables used there?
 
 # Frameworks for data aggregation
 
-TODO: what is the state of the art?
+Nobody cares how the data is stored internally. Everybody wants and easy way of getting the inventory in.
+
+## ITSM by Freicon
+
+- monitos inventory
+- LANSweeper
+
+## Talend
+
+- Data integration platform.
+- has an open source version
+- many connectors
+
+## Pentaho
+
+- Open Source
 
 # Ideas
 
