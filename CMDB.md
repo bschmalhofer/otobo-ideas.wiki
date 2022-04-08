@@ -153,6 +153,12 @@ Sprinkle in some OpenAPI
 - MongoDB, non-relational
 - Not sure about JSON schema
 
+## XML in relational DBs
+
+- Oracle seems to have full support for XQuery 
+- MariaDB, PostgreSQL seem to only support XPath 1.0
+- using XML looks like a bad idea
+
 ## GIS
 
 ## RDF
