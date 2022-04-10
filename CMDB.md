@@ -151,6 +151,10 @@ Nobody cares how the data is stored internally. Everybody wants and easy way of 
 - MariaDB, PostgreSQL seem to only support XPath 1.0
 - using XML looks like a bad idea
 
+## a synthesis: generate DDL from JSON Schema
+
+- https://github.com/better/jsonschema2db
+
 # more Ideas
 
 ## Semantic Data Graph
