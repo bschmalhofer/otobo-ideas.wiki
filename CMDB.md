@@ -152,6 +152,9 @@ Sprinkle in some OpenAPI
 - PostgresSQL likely has besser JSON support
 - MongoDB, non-relational
 - Not sure about JSON schema
+- In MySQL there seems to be no automatic index of JSON columns, only pre defined virtual columns are indexed, see
+ - https://rpbouman.blogspot.com/2015/11/mysql-few-observations-on-json-type.html
+ - https://medium.com/1mgofficial/mysql-json-support-virtual-columns-and-indexing-json-31df4cc1aa31
 
 ## XML in relational DBs
 
