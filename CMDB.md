@@ -124,26 +124,15 @@ Nobody cares how the data is stored internally. Everybody wants and easy way of 
 
 - Open Source
 
-# Ideas
+# Ideas for the data storage
+
+## Dynamic creation of database tables
+
+- This seams to be the mainstream, likely for a good reason
 
 ## direct linking of configuration items
 
 The SQL could become less dynamic.
-
-## Semantic Data Graph
-
-- https://www.linkedin.com/pulse/semantic-data-graphs-nosql-technologies-replace-your-painful-guerino/
-- back to JSON storage
-
-## loader classes for syncing
-
-## DBIx::Class
-
-- in case dynamic tables are wanted
-
-## REST Interface
-
-Sprinkle in some OpenAPI
 
 ## JSON in relational DBs
 
@@ -163,6 +152,23 @@ Sprinkle in some OpenAPI
 - Oracle seems to have full support for XQuery 
 - MariaDB, PostgreSQL seem to only support XPath 1.0
 - using XML looks like a bad idea
+
+# more Ideas
+
+## Semantic Data Graph
+
+- https://www.linkedin.com/pulse/semantic-data-graphs-nosql-technologies-replace-your-painful-guerino/
+- back to JSON storage
+
+## loader classes for syncing
+
+## DBIx::Class
+
+- in case dynamic tables are wanted
+
+## REST Interface
+
+Sprinkle in some OpenAPI
 
 ## GIS
 
