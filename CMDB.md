@@ -155,6 +155,7 @@ Sprinkle in some OpenAPI
 - In MySQL there seems to be no automatic index of JSON columns, only pre defined virtual columns are indexed, see
  - https://rpbouman.blogspot.com/2015/11/mysql-few-observations-on-json-type.html
  - https://medium.com/1mgofficial/mysql-json-support-virtual-columns-and-indexing-json-31df4cc1aa31
+- A convincing argument against JSON in DB: https://www.2ndquadrant.com/en/blog/postgresql-anti-patterns-unnecessary-jsonhstore-dynamic-columns/
 
 ## XML in relational DBs
 
