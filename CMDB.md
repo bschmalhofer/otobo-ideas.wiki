@@ -129,10 +129,8 @@ Nobody cares how the data is stored internally. Everybody wants and easy way of 
 ## Dynamic creation of database tables
 
 - This seams to be the mainstream, likely for a good reason
-
-## direct linking of configuration items
-
-The SQL could become less dynamic.
+- linking should be efficient
+- adding "further properties" as JSON is possible
 
 ## JSON in relational DBs
 
