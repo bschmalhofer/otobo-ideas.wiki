@@ -123,7 +123,23 @@ Nobody cares how the data is stored internally. Everybody wants and easy way of 
 
 - Open Source
 
-# Ideas for the data storage
+# Requirements for Data Storage
+
+This is mostly inspired by from section 5.5 of  https://www.dmtf.org/sites/default/files/standards/documents/DSP0252_1.0.1_0.pdf.
+
+- a wild, not necessarily connected, tree of items linked by directed relationships
+- a relationship is an extension of an item, source and target are added
+- items have an ID
+- items have a name, possible aliases
+- items have a history
+- items have records
+- records can be nested, JSON like
+- items have a type, which defined which records are possible
+- types can be extended
+- relationships can be restricted to linking specific types
+- searches by records must be efficient
+
+# Ideas for the Data Storage
 
 ## Dynamic creation of database tables
 
