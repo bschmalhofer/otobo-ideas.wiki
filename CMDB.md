@@ -33,7 +33,6 @@ In OTRS 7 there are CI References. Are the same tables used there?
 - Database schema: https://kb.i-doit.com/display/de/Datenbank-Modell 
   - generic tables for categories but also some very specific tables
   - that is good for type safety, and might have good performance
-  - but OTOBO aims to be more generic, no 'CREATE TABLE' for new categories
 
 ### BMC Helix CMDB
 
