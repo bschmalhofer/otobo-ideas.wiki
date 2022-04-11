@@ -1,6 +1,6 @@
 # CMDB
 
-CMDB stands for configuration management database, that is a database of configuration items.
+CMDB stands for configuration management database, that is a database of configuration items. But there is no exact definition. See https://www.nm.ifi.lmu.de/~brennera/files/CMDB_Patterns_BDIM.pdf.
 
 ## Current Implementation in OTOBO
 
@@ -160,6 +160,10 @@ Nobody cares how the data is stored internally. Everybody wants and easy way of 
 
 - https://www.linkedin.com/pulse/semantic-data-graphs-nosql-technologies-replace-your-painful-guerino/
 - back to JSON storage
+
+## Rich CI relations
+
+- https://www.nm.ifi.lmu.de/~brennera/files/CMDB_Patterns_BDIM.pdf
 
 ## loader classes for syncing
 
