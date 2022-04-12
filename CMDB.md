@@ -49,6 +49,7 @@ In OTRS 7 there are CI References. Are the same tables used there?
 - reminds me a bit of OTOBO
 - has an object query language: https://www.itophub.io/wiki/page?id=latest%3Aoql%3Astart/
 - might have an limitation regarding nested records
+- has a REST service
 
 ### Ralph
 
