@@ -33,6 +33,8 @@ In OTRS 7 there are CI References. Are the same tables used there?
   - Can Agents search for a computer with a specific CPU ?  
 - Statistics
   - Maybe specific SELECTs for statistics
+- History
+  - Kept as a list of change actions in configitem_history ? 
 
 ## Other implementations of CMDBs
 
