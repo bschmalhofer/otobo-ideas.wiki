@@ -24,6 +24,14 @@ Additionally there are object specific event handlers that are called during lin
 
 In OTRS 7 there are CI References. Are the same tables used there?
 
+## Integration of CMDB into Ticketing and ITSM
+
+- Linking
+  - Ticket
+- Searching
+  - Per default when linking to a ticket: Name, ID, Type
+  - Can Agents search for a computer with a specific CPU ?
+
 ## Other implementations of CMDBs
 
 ### i-doit
@@ -182,6 +190,8 @@ This is mostly inspired by from section 5.5 of  https://www.dmtf.org/sites/defau
 ## Rich CI relations
 
 - https://www.nm.ifi.lmu.de/~brennera/files/CMDB_Patterns_BDIM.pdf
+
+## Ability to select all members of a list without resorting to 'LIKE
 
 ## loader classes for syncing
 
