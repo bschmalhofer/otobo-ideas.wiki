@@ -6,7 +6,15 @@ CMDB stands for configuration management database, that is a database of configu
 
 ### General Catalog
 
-A controlled vocabulary. See https://github.com/RotherOSS/GeneralCatalog/. Tables _general_catalog_ and _general_catalog_preferences_
+A controlled vocabulary. See https://github.com/RotherOSS/GeneralCatalog/. The relevant tables are _general_catalog_ and _general_catalog_preferences_.
+_general_catalog_ contains a list of names for a class. Each name has key value pairs attached to it. Relevant classes are:
+
+- 'ITSM::ConfigItem::Class'
+- 'ITSM::ConfigItem::Computer::Type'
+- 'ITSM::ConfigItem::DeploymentState'
+- 'ITSM::ConfigItem::Hardware::Type'
+
+An example from the default setup after installation of ITSM. The class `ITSM::ConfigItem::Class` contains the name `Hardware`. The class `ITSM::ConfigItem::Hardware::Type` contains hardware types like _Beamer_ and _Camera_.
 
 ### ITSM Core
 
