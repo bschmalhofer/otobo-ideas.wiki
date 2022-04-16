@@ -16,15 +16,13 @@ _general_catalog_ contains a list of names for a class. Each name has key value 
 
 An example from the default setup after installation of ITSM. The class `ITSM::ConfigItem::Class` contains the name `Hardware`. The class `ITSM::ConfigItem::Hardware::Type` contains hardware types like _Beamer_ and _Camera_. The latter class is in the config item class 23:
 
-
-`  - Key: Type`
-    `Name: Type`
-    `Searchable: 1`
-    `Input:`
-      `Type: GeneralCatalog`
-      `Class: ITSM::ConfigItem::Hardware::Type`
-      `Translation: 1`
-
+> \- Key: Type
+>   Name: Type
+>   Searchable: 1
+>   Input:
+>    Type: GeneralCatalog
+>    Class: ITSM::ConfigItem::Hardware::Type
+>    Translation: 1
 
 ### ITSM Core
 
