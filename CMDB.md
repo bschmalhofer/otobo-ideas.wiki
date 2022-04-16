@@ -40,8 +40,11 @@ Additionally there are object specific event handlers that are called during lin
 
 In OTRS 7 there are CI References. Are the same tables used there?
 
-## Integration of CMDB into Ticketing and ITSM
+## Requirements for making the CMDB pluggable
 
+- Config items classed must be extractable from the source
+- Config item definitions must be extractable
+- List of possible values must be extractable
 - Linking
   - Ticket
 - Searching
@@ -211,7 +214,9 @@ This is mostly inspired by from section 5.5 of  https://www.dmtf.org/sites/defau
 
 - https://www.nm.ifi.lmu.de/~brennera/files/CMDB_Patterns_BDIM.pdf
 
-## Ability to select all members of a list without resorting to 'LIKE
+## Ability to select all members of a list without resorting to 'LIKE'
+
+## Dynamic fields as values for config item records
 
 ## loader classes for syncing
 
