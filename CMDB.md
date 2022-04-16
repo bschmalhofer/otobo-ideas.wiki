@@ -18,7 +18,7 @@ An example from the default setup after installation of ITSM. The class `ITSM::C
 
 ### ITSM Core
 
-See https://github.com/RotherOSS/ITSMCore. Table _cip_allocate_ .
+See https://github.com/RotherOSS/ITSMCore. Table _cip_allocate_ is apparently not relevant for the CMBD.
 
 ### ITSM Configuration Management
 
