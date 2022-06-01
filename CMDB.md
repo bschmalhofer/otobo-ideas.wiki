@@ -174,6 +174,8 @@ This is mostly inspired by from section 5.5 of  https://www.dmtf.org/sites/defau
 
 # Ideas for the Data Storage
 
+See also [Nested Annotations](https://github.com/bschmalhofer/otobo-ideas/wiki/Nested-Annotations)
+
 ## Dynamic creation of database tables
 
 - This seams to be the mainstream, likely for a good reason
