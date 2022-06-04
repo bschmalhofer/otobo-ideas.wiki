@@ -64,6 +64,7 @@ Everything needed for consistency checking, creation, editing, search.
 * https://softeng.oicr.on.ca/junjun_zhang/2017/09/28/dag-db-with-version-control-in-elasticsearch/
 * https://dl.gi.de/handle/20.500.12116/13890
 * https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9024876&fileOId=9024877
+* https://mariadb.com/kb/en/oqgraph-overview/
 
 
 
