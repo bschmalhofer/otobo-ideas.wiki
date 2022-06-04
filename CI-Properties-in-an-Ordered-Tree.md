@@ -53,6 +53,8 @@ Everything needed for consistency checking, creation, editing, search.
 * https://learnsql.com/blog/do-it-in-sql-recursive-tree-traversal/
 * https://www.sitepoint.com/hierarchical-data-database/
 * https://www.sitepoint.com/hierarchical-data-database-2/
+* https://db.in.tum.de/~teubnerj/publications/diss.pdf
+* https://en.wikipedia.org/wiki/FLWOR
 
 
 
