@@ -49,6 +49,10 @@ Everything needed for consistency checking, creation, editing, search.
 * https://metacpan.org/pod/DBIx::Tree::MaterializedPath
 * https://stackoverflow.com/questions/192220/what-is-the-most-efficient-elegant-way-to-parse-a-flat-table-into-a-tree
 * http://ceur-ws.org/Vol-1145/paper8.pdf
+* https://www.essentialsql.com/introduction-common-table-expressions-ctes/
+* https://learnsql.com/blog/do-it-in-sql-recursive-tree-traversal/
+* https://www.sitepoint.com/hierarchical-data-database/
+* https://www.sitepoint.com/hierarchical-data-database-2/
 
 
 
