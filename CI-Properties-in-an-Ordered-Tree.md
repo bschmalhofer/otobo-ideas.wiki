@@ -61,6 +61,9 @@ Everything needed for consistency checking, creation, editing, search.
 * https://www.quora.com/Why-not-use-relational-databases-to-store-JSON-data-like-a-primary-key-field-and-a-BLOB-field-for-JSON-data-in-a-MySQL-table-instead-of-using-NoSQL-databases-MongoDB-etc
 * https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.681.3347&rep=rep1&type=pdf&utm_source=pocket_mylist
 * https://railsware.com/blog/storing-tree-structures-in-the-rdbms/?utm_source=pocket_mylist
+* https://softeng.oicr.on.ca/junjun_zhang/2017/09/28/dag-db-with-version-control-in-elasticsearch/
+* https://dl.gi.de/handle/20.500.12116/13890
+* https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9024876&fileOId=9024877
 
 
 
