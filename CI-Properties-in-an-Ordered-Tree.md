@@ -57,6 +57,11 @@ Everything needed for consistency checking, creation, editing, search.
 * https://www.sitepoint.com/hierarchical-data-database-2/
 * https://db.in.tum.de/~teubnerj/publications/diss.pdf
 * https://en.wikipedia.org/wiki/FLWOR
+* https://medium.com/@spybugg/storing-and-retrieving-tree-structures-in-relational-databases-using-python-django-7480f40c24b
+* https://www.quora.com/Why-not-use-relational-databases-to-store-JSON-data-like-a-primary-key-field-and-a-BLOB-field-for-JSON-data-in-a-MySQL-table-instead-of-using-NoSQL-databases-MongoDB-etc
+* https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.681.3347&rep=rep1&type=pdf&utm_source=pocket_mylist
+* https://railsware.com/blog/storing-tree-structures-in-the-rdbms/?utm_source=pocket_mylist
+
 
 
 
