@@ -65,6 +65,7 @@ Everything needed for consistency checking, creation, editing, search.
 * https://dl.gi.de/handle/20.500.12116/13890
 * https://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=9024876&fileOId=9024877
 * https://mariadb.com/kb/en/oqgraph-overview/
+* https://docs.google.com/presentation/d/1bXyuDK6VWH4_ZntTK-ZZ_Svsb37GgKVMKchwVTpN9RI/pub?start=false&loop=false#slide=id.i99
 
 
 
