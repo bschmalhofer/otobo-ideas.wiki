@@ -27,6 +27,8 @@ A subset of XMLHashes where only the key **Content** has a string value. For sto
 - reference to the parent
 - sequence id per name an parent
 
+TODO: Does it make sense to switch to DAGs? Might be useful for versioning config items, where there are usually only small changes.
+
 ## Schema of CI annotation
 
 Everything needed for consistency checking, creation, editing, search. 
