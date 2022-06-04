@@ -1,0 +1,55 @@
+# Intro
+
+Entities like tickets, articles, customers, and customer users can hold an ordered flat list of properties. A property has a name, a type, and a value. Is there a display name?. The list is ordered. An ordered list is a special case of an ordered tree.
+
+Configuration items can also hold a property tree. The differences to the afore mentioned property lists are:
+
+* different type declaration
+* the ordered tree can have nesting depth greater one
+
+It would be nice to combine these features.
+ 
+# Present state
+
+## XML storage
+
+The table `xml_storage` and the Perl module `Kernel::System::XML` are used for storing the stats configuration and the CI annotation.
+The stored data structure is a XMLHash.
+A XMLHash is a list of undefs and hashrefs. The values of the hashrefs are either strings or other XMLHashes. undefs are used
+primarily as the first element of a XMLHash in order to allow for indexes starting at 1. Thus XMLHashes are ordered trees.
+
+## CI Annotation in XML storage
+
+A subset of XMLHashes where only the key **Content** has a string value. For storing CI annotation we need a reference to the root and for each annotation attribute:
+
+- name
+- type
+- reference to the parent
+- sequence id per name an parent
+
+## Schema of CI annotation
+
+Everything needed for consistency checking, creation, editing, search. 
+
+### Set of dynamic fields
+
+## Features
+
+## Implementation
+
+# Reading List
+
+* https://en.wikipedia.org/wiki/Tree_(data_structure)
+* https://cs.lmu.edu/~ray/notes/orderedtrees/
+* https://metacpan.org/pod/DBIx::Tree
+* https://arxiv.org/pdf/cs/0402051.pdf
+* https://metacpan.org/dist/DBIx-Class-Tree-Mobius/view/lib/DBIx/Class/Tree/Mobius.pm
+* https://metacpan.org/pod/Tree::DAG_Node::Persist
+* https://metacpan.org/pod/Parse::Taxonomy
+* https://metacpan.org/pod/DBIx::Tree::MaterializedPath
+* https://stackoverflow.com/questions/192220/what-is-the-most-efficient-elegant-way-to-parse-a-flat-table-into-a-tree
+* http://ceur-ws.org/Vol-1145/paper8.pdf
+
+
+
+
