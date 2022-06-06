@@ -1,6 +1,7 @@
-# Intro
+# Introduction
 
-Entities like tickets, articles, customers, and customer users can hold an ordered flat list of properties. A property has a name, a type, and a value. Is there a display name?. The list is ordered. An ordered list is a special case of an ordered tree.
+In OTOBO, entities like tickets, articles, customers, and customer users can hold a flat ordered list of properties. 
+A property has a name, a type, a value, and maybe additional info like a display name. An ordered list is a special case of an ordered [tree](https://en.wikipedia.org/wiki/Tree_(data_structure)).
 
 Configuration items can also hold a property tree. The differences to the afore mentioned property lists are:
 
@@ -41,14 +42,7 @@ Everything needed for consistency checking, creation, editing, search.
 
 # Reading List
 
-* https://en.wikipedia.org/wiki/Tree_(data_structure)
-* https://cs.lmu.edu/~ray/notes/orderedtrees/
-* https://metacpan.org/pod/DBIx::Tree
 * https://arxiv.org/pdf/cs/0402051.pdf
-* https://metacpan.org/dist/DBIx-Class-Tree-Mobius/view/lib/DBIx/Class/Tree/Mobius.pm
-* https://metacpan.org/pod/Tree::DAG_Node::Persist
-* https://metacpan.org/pod/Parse::Taxonomy
-* https://metacpan.org/pod/DBIx::Tree::MaterializedPath
 * https://stackoverflow.com/questions/192220/what-is-the-most-efficient-elegant-way-to-parse-a-flat-table-into-a-tree
 * http://ceur-ws.org/Vol-1145/paper8.pdf
 * https://www.essentialsql.com/introduction-common-table-expressions-ctes/
@@ -67,7 +61,10 @@ Everything needed for consistency checking, creation, editing, search.
 * https://mariadb.com/kb/en/oqgraph-overview/
 * https://docs.google.com/presentation/d/1bXyuDK6VWH4_ZntTK-ZZ_Svsb37GgKVMKchwVTpN9RI/pub?start=false&loop=false#slide=id.i99
 
+# Relevant CPAN modules
 
-
-
-
+* https://metacpan.org/pod/DBIx::Tree
+* https://metacpan.org/dist/DBIx-Class-Tree-Mobius/view/lib/DBIx/Class/Tree/Mobius.pm
+* https://metacpan.org/pod/Tree::DAG_Node::Persist
+* https://metacpan.org/pod/Parse::Taxonomy
+* https://metacpan.org/pod/DBIx::Tree::MaterializedPath
