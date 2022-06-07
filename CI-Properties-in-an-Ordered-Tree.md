@@ -38,7 +38,20 @@ Everything needed for consistency checking, creation, editing, search.
 
 ## Features
 
-## Implementation
+# How to store an ordered tree in the database
+
+The three standard approaches are:
+
+* adjacency list
+- materialized path
+- nested set
+
+These are nicely explained in https://railsware.com/blog/storing-tree-structures-in-the-rdbms/.
+
+Other, maybe better, options are:
+
+* nested intervals
+* matrix encoding
 
 # Reading List
 
