@@ -53,7 +53,13 @@ Other options are:
 * nested intervals, see https://arxiv.org/pdf/cs/0402051.pdf
 * matrix encoding
 
-After a lot of reading I settled down on simple materialized paths. That is what is basically used in the table **xml_storage** already.
+There are also:
+
+* closure tables
+* DB extensions like "CONNECT WITH" or hierarchical queries
+* PostgreSQL has ltree
+
+After a lot of reading I settled down on simple materialized paths. That is what is basically used in the table **xml_storage** already. 
 Maybe add the depth as a generated column.
 
 ## RDF, CIM
