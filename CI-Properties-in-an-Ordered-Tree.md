@@ -48,10 +48,17 @@ The three standard approaches are:
 
 These are nicely explained in https://railsware.com/blog/storing-tree-structures-in-the-rdbms/.
 
-Other, maybe better, options are:
+Other options are:
 
-* nested intervals
+* nested intervals, see https://arxiv.org/pdf/cs/0402051.pdf
 * matrix encoding
+
+After a lot of reading I settled down on simple materialized paths. That is what is basically used in the table **xml_storage** already.
+Maybe add the depth as a generated column.
+
+## RDF, CIM
+
+It would be nice to support CIM, the common information model. But I wouldn't want to base the whole setup on RDF.
 
 # Reading List
 
