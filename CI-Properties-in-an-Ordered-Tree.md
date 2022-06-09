@@ -32,11 +32,11 @@ A subset of XMLHashes where only the key **Content** has a string value. For sto
 
 TODO: Does it make sense to switch to DAGs? Might be useful for versioning config items, where there are usually only small changes.
 
-## Schema of CI annotation
+## Schema of CI property tree
 
-Everything needed for consistency checking, creation, editing, search. 
+Everything needed for consistency checking, creation, editing, search. Something like JSON Forms https://jsonforms.io . 
 
-TODO: Look at JSON-Schema
+TODO: Look at JSON-Schema. The JSON schema would describe the complete tree structure, not only the real data.
 
 # How to store an ordered tree in the database
 
