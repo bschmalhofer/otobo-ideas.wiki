@@ -51,7 +51,7 @@ These are nicely explained in https://railsware.com/blog/storing-tree-structures
 Other options are:
 
 * nested intervals, see https://arxiv.org/pdf/cs/0402051.pdf
-* matrix encoding
+* matrix encoding, see https://vadimtropashko.files.wordpress.com/2011/07/ch5.pdf
 
 There are also:
 
