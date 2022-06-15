@@ -1,9 +1,9 @@
 # Introduction
 
 In OTOBO, entities like tickets, articles, customers, and customer users can hold a ordered flat list of properties. 
-A property has a name, a type, a value, and maybe additional info like a display name. An ordered list is a special case of an ordered [tree](https://en.wikipedia.org/wiki/Tree_(data_structure)).
+A property has a name, a type, a value, and maybe additional info like a display name. An ordered list is a special case of an ordered [tree](https://en.wikipedia.org/wiki/Tree_(data_structure)). In this context the property is referred to as a dynamic field.
 
-Configuration items can also a property tree. The differences to the afore mentioned property lists are:
+Configuration items can have nested data structure that contains properties. The differences to the afore mentioned property lists are:
 
 * different type declaration
 * the ordered tree can have nesting depth greater one
@@ -36,7 +36,7 @@ TODO: Does it make sense to switch to DAGs? Might be useful for versioning confi
 
 Everything needed for consistency checking, creation, editing, search. Something like JSON Forms https://jsonforms.io . 
 
-TODO: Look at JSON-Schema. The JSON schema would describe the complete tree structure, not only the real data.
+TODO: Look at JSON-Schema and JSON-LD. The JSON schema would describe the complete tree structure, not only the real data.
 
 # How to store an ordered tree in the database
 
@@ -56,15 +56,24 @@ Other options are:
 There are also:
 
 * closure tables
-* DB extensions like "CONNECT WITH" or hierarchical queries
-* PostgreSQL has ltree
+* PostgreSQL has ltree for supporting materialized paths
 
-After a lot of reading I settled down on simple materialized paths. That is what is basically used in the table **xml_storage** already. 
+The best approach for general trees might recursive common table expressions. See https://mariadb.com/kb/en/recursive-common-table-expressions-overview/. Is there a CPAN tree module that uses recursive CTEs ? https://metacpan.org/pod/SQL::Abstract::More does provide `with_recursive()`.
+
+Using materialized paths is an option too. That is what is basically used in the table **xml_storage** already. 
 Maybe add the depth as a generated column.
 
-## RDF, CIM
+## JSON-LD
 
-It would be nice to support CIM, the common information model. But I wouldn't want to base the whole setup on RDF.
+Linked data, https://json-ld.org/, is the preferred approach.
+
+## RDF
+
+Working only with triplets seem to be awkward. Only know if from knowledge discovery.
+
+## CIM
+
+It would be an option to support CIM, the common information model.
 
 # Reading List
 
