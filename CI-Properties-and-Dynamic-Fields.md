@@ -66,6 +66,9 @@ The best approach for general trees might recursive common table expressions. Se
 Using materialized paths is an option too. That is what is basically used in the table **xml_storage** already. 
 Maybe add the depth as a generated column.
 
+## MongoDB
+
+Yet another option: Using MariaDB CONNECT for connecting to MongoDB.
 ## JSON-LD
 
 Linked data, https://json-ld.org/, is the preferred approach.
