@@ -1,7 +1,7 @@
 # Introduction
 
-In OTOBO, entities like tickets, articles, customers, and customer users can hold a ordered flat list of properties. 
-A property has a name, a type, a value, and maybe additional info like a display name. An ordered list is a special case of an ordered [tree](https://en.wikipedia.org/wiki/Tree_(data_structure)). In this context the property is referred to as a dynamic field.
+In OTOBO, entities like tickets, articles, customers, and customer users can hold a ordered flat list of properties.
+A property has a name, a type, a value, and maybe additional info like a display name. An ordered list is a special case of an ordered [tree](https://en.wikipedia.org/wiki/Tree_(data_structure)). In this context a property is referred to as a dynamic field.
 
 Configuration items can have nested data structure that contains properties. The differences to the afore mentioned property lists are:
 
@@ -15,12 +15,15 @@ It would be nice to combine these features.
 ## XML storage
 
 The table `xml_storage` and the Perl module `Kernel::System::XML` are used for storing the stats configuration and the CI annotation.
-The stored data structure is a XMLHash.
-A XMLHash is a list of undefs and hashrefs. The values of the hashrefs are either strings or other XMLHashes. undefs are used
+The stored data structure is a `XMLHash`.
+A `XMLHash` is a list of undefs and hashrefs. The values of the hashrefs are either strings or other XMLHashes. undefs are used
 primarily as the first element of a XMLHash in order to allow for indexes starting at 1. Thus XMLHashes are like ordered trees.
-They would be real ordered trees if the keys holding an arrayref were really sub elements. 
+They would be real ordered trees if the keys holding an arrayref were really sub elements.
 
-## CI Annotation in XML storage
+The table attribute `xml_storage.xml_content_key` holds a path to the value in a nested Perl data structure. Searching is done 
+with `LIKE` searches. There is no indexing of specific content_keys.
+
+## CI Property tree in XML storage
 
 A subset of XMLHashes where only the key **Content** has a string value. For storing CI annotation we need a reference to the root and for each property:
 
