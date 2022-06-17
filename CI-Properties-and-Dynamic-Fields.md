@@ -37,7 +37,7 @@ TODO: Does it make sense to switch to DAGs? Might be useful for versioning confi
 
 ## Schema of CI property tree
 
-Everything needed for consistency checking, creation, editing, search. Something like JSON Forms https://jsonforms.io or one of https://json-schema.org/implementations.html#web-ui-generation.
+Everything needed for consistency checking, creation, editing, search. Something like JSON Forms https://jsonforms.io, or https://ui-schema.bemit.codes/ or one of https://json-schema.org/implementations.html#web-ui-generation.
 
 TODO: Look at JSON-Schema and JSON-LD. The JSON schema would describe the complete tree structure, not only the real data.
 
