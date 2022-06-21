@@ -1,13 +1,15 @@
 # Introduction
 
 In OTOBO, entities like tickets, articles, customers, and customer users can hold a ordered flat list of properties.
-A property has a name, a type, a value, and maybe additional info like a display name. An ordered list is a special case of an ordered [tree](https://en.wikipedia.org/wiki/Tree_(data_structure)). In this context a property is referred to as a dynamic field. Let's call that list of
-properties a ticketing property tree.
+A property has a name, a type, a value, and maybe additional info like a display name. An ordered list is either a special case
+of an ordered [tree](https://en.wikipedia.org/wiki/Tree_(data_structure)) or of a JSON-like data structure.
+In this context a single property is referred to as a dynamic field. Let's call the list of properties a ticketing property tree.
 
 Configuration items can have nested data structure that contains properties. The differences to the afore mentioned property lists are:
 
 * different type declaration
 * the ordered tree can have nesting depth greater one
+* different representation in the database
 
 Let's call that data structure a CI property tree.
 
@@ -15,10 +17,10 @@ It would be nice to merge the technical base for ticketing property trees and CI
  
 # Implementation as of OTOBO 10.1.x
 
-## Storage in the table xml_storage. 
+## Storage in the table `xml_storage`. 
 
-The table `xml_storage` and the Perl module `Kernel::System::XML` are used for storing the stats configuration and the CI property trees.
-The stored data structure is a `XMLHash`.
+The table `xml_storage` and the Perl module `Kernel::System::XML` are used for storing the stats configuration 
+and the CI property trees. The stored data structure is a `XMLHash`.
 A `XMLHash` is a list of undefs and hashrefs. The values of the hashrefs are either strings or other XMLHashes. undefs are used
 primarily as the first element of a XMLHash in order to allow for indexes starting at 1. Thus XMLHashes are like ordered trees.
 They would be real ordered trees if the keys holding an arrayref were really sub elements.
@@ -45,6 +47,10 @@ TODO: Does it make sense to switch to DAGs? Might be useful for versioning confi
 Currently the description for CI types is homegrown. It contains everything needed for consistency checking, creation, editing, search.
 Notably, is declared the order in which properties are displayed.
 
+## Storage of dynamic fields
+
+The tables `dynamic_field` and `dynamic_field_value` are used for that.
+
 # Proposal for changing the underlying data storage
 
 This chapter is about changing the underlying data storage that supports CI property trees and ticketing property trees.
@@ -57,9 +63,10 @@ These are the goals:
 - allow to be performant
 - allow easy addition of new features
 
-The general idea is to keep the basic approach of `xml_storage`.
+The general idea is to keep the basic aproach of `xml_storage`. Property sets are declared with JSON Schema.
+Storage of specific data types will be supported.
 
-## Database table `json_storage`
+## New Database Table `json_storage`
 
 There will be a new table called `json_storage`. A replacement for `xml_storage` and `dynamic_field_value`.
 The table attributes are:
@@ -74,7 +81,7 @@ The table attributes are:
 For CI property trees all content will be stored in `value_text` so there will be no migration hindrances.
 Ticketing property trees will use the specific types.
 
-## Database table `json_schema`
+## New Database Table `json_schema`
 
 Contains [JSON Schema](https://json-schema.org/). Replacement for `configitem_definition` and `dynamic_field`. 
 
