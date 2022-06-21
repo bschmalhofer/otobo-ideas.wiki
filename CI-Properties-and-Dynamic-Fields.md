@@ -127,6 +127,8 @@ Optimize the searching only after doing benchmarks.
 
 ## Support for includes in JSON schemas
 
+Seems to be supported: https://json-schema.org/understanding-json-schema/structuring.html
+
 # Excursion: How to store an ordered tree in the database
 
 **Note:** This discusses the storage of ordered trees, not JSON-like data structures.
