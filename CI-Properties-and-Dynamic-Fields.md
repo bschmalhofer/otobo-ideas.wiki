@@ -199,6 +199,7 @@ Linked data, https://json-ld.org/, is the preferred approach.
 
 # Relevant CPAN modules
 
+* https://metacpan.org/pod/JSON::Schema::Modern according to https://www.reddit.com/r/perl/comments/vc0ig8/small_survey_of_json_schema_modules/
 * https://metacpan.org/pod/DBIx::Tree
 * https://metacpan.org/dist/DBIx-Class-Tree-Mobius/view/lib/DBIx/Class/Tree/Mobius.pm
 * https://metacpan.org/pod/Tree::DAG_Node::Persist
