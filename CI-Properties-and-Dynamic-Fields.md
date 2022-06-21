@@ -86,7 +86,8 @@ Ticketing property trees will use the specific types.
 Contains [JSON Schema](https://json-schema.org/). Replacement for `configitem_definition` and `dynamic_field`. 
 
 Actually this is not plain JSON Schema definitions, but schemas with additional vocabulary. This includes the required information
-from the old tables and the old CI field declaration. It would be nice to base the vocabulary on an existing approach.
+from the old tables and the old CI field declaration. Among that are the indicators whether properties are searchable and
+whether changes lead to new versions. It would be nice to base the vocabulary on an existing approach.
 
 ## eliminate the dynamic field tables
 
