@@ -10,7 +10,7 @@ Configuration items can have nested data structure that contains properties. The
 
 It would be nice to combine these features.
  
-# Present state
+# Present state in OTOBO 10.1.x
 
 ## XML storage
 
@@ -41,7 +41,11 @@ Everything needed for consistency checking, creation, editing, search. Something
 
 TODO: Look at JSON-Schema and JSON-LD. The JSON schema would describe the complete tree structure, not only the real data.
 
-# How to store an ordered tree in the database
+# Excursion: How to store an ordered tree in the database
+
+**Note:** This discusses the storage of ordered trees, not JSON-like data structures.
+
+## Storage in database tables
 
 The three standard approaches are:
 
@@ -63,23 +67,26 @@ There are also:
 
 The best approach for general trees might recursive common table expressions. See https://mariadb.com/kb/en/recursive-common-table-expressions-overview/. Is there a CPAN tree module that uses recursive CTEs ? https://metacpan.org/pod/SQL::Abstract::More does provide `with_recursive()`.
 
-Using materialized paths is an option too. That is what is basically used in the table **xml_storage** already. 
-Maybe add the depth as a generated column.
-
-## MongoDB
+## External Storage in NoSQL-databases
 
 Yet another option: Using MariaDB CONNECT for connecting to MongoDB.
+
+## Storage as XML
+
+Oracle has XMLType, MySQL and PostgreSQL might have analogues.
+
+## Storage as JSON or JSON-B
+
+The data structure for ordered trees can be dumped as JSON and stored in the database. MySQL and PostgreSQL have good support for JSON,
+but currently no good way of indexing.
+
+### Generated fields
+
+Values from the stored JSON can be extracted into a generated fields which can be indexed.
+ 
 ## JSON-LD
 
 Linked data, https://json-ld.org/, is the preferred approach.
-
-## RDF
-
-Working only with triplets seem to be awkward. Only know if from knowledge discovery.
-
-## CIM
-
-It would be an option to support CIM, the common information model.
 
 # Reading List
 
