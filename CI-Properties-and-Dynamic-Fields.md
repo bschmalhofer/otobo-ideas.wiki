@@ -59,9 +59,10 @@ These are the goals:
 
 The general idea is to keep the basic approach of `xml_storage`.
 
-## json_storage
+## Database table `json_storage`
 
-There will be a new table called `json_storage`. The table attributes are:
+There will be a new table called `json_storage`. A replacement for `xml_storage` and `dynamic_field_value`.
+The table attributes are:
 
 - `object_type`: like `xml_storage.xml_type` with new possible values for the ticketing properties tree
 - `object_key`: like `xml_storage.xml_key` foreign key to the table indicated by object_type
@@ -73,9 +74,16 @@ There will be a new table called `json_storage`. The table attributes are:
 For CI property trees all content will be stored in `value_text` so there will be no migration hindrances.
 Ticketing property trees will use the specific types.
 
-## json_schema
+## Database table `json_schema`
 
-## eliminate the dynamic field tables 
+Contains [JSON Schema](https://json-schema.org/). Replacement for `configitem_definition` and `dynamic_field`. 
+
+Actually this is not plain JSON Schema definitions, but schemas with additional vocabulary. This includes the required information
+from the old tables and the old CI field declaration. It would be nice to base the vocabulary on an existing approach.
+
+## eliminate the dynamic field tables
+
+This is done by switching to the new tables
 
 ## enhance the test suite
 
@@ -105,9 +113,11 @@ Something like:
 
 This will likely involve the addition of generated fields based on `json_storage.pointer`
 
-## Remove the table `xml_storage` altogethere, by storing the stats configuration as a simple JSON field
+## Remove the table `xml_storage` altogether, by storing the stats configuration as a simple JSON field
 
 Optimize the searching only after doing benchmarks.
+
+## Support for includes in JSON schemas
 
 # Excursion: How to store an ordered tree in the database
 
