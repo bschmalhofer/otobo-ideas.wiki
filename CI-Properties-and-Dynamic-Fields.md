@@ -1,14 +1,17 @@
 # Introduction
 
 In OTOBO, entities like tickets, articles, customers, and customer users can hold a ordered flat list of properties.
-A property has a name, a type, a value, and maybe additional info like a display name. An ordered list is a special case of an ordered [tree](https://en.wikipedia.org/wiki/Tree_(data_structure)). In this context a property is referred to as a dynamic field.
+A property has a name, a type, a value, and maybe additional info like a display name. An ordered list is a special case of an ordered [tree](https://en.wikipedia.org/wiki/Tree_(data_structure)). In this context a property is referred to as a dynamic field. Let's call that list of
+properties a ticketing property tree.
 
 Configuration items can have nested data structure that contains properties. The differences to the afore mentioned property lists are:
 
 * different type declaration
 * the ordered tree can have nesting depth greater one
 
-It would be nice to combine these features.
+Let's call that data structure a CI property tree.
+
+It would be nice to merge the technical base for ticketing property trees and CI property trees.
  
 # Implementation as of OTOBO 10.1.x
 
@@ -39,12 +42,13 @@ TODO: Does it make sense to switch to DAGs? Might be useful for versioning confi
 
 ## Schema of CI property tree
 
-Currently the description for CI types is homegrown.
-Everything needed for consistency checking, creation, editing, search.
+Currently the description for CI types is homegrown. It contains everything needed for consistency checking, creation, editing, search.
+Notably, is declared the order in which properties are displayed.
 
 # Proposal for changing the underlying data storage
 
-This chapter is about changing the underlying data storage that supports CI property trees and Ticketing property trees. These are the goals:
+This chapter is about changing the underlying data storage that supports CI property trees and ticketing property trees.
+These are the goals:
 
 - be 100 % feature compliant (no new features yet)
 - provide a migration path
@@ -56,6 +60,18 @@ This chapter is about changing the underlying data storage that supports CI prop
 The general idea is to keep the basic approach of `xml_storage`.
 
 ## json_storage
+
+There will be a new table called `json_storage`. The table attributes are:
+
+- `object_type`: like `xml_storage.xml_type` with new possible values for the ticketing properties tree
+- `object_key`: like `xml_storage.xml_key` foreign key to the table indicated by object_type
+- `pointer`: like `xml_storage.xml_content_key` but a [JSON Pointer](https://www.baeldung.com/json-pointer) instead of Dumper-like path
+- `value_text, value_data, value_int`: like `xml_storage.xml_content_value` but more specific, just like in `dynamic_field_value`.
+- `version`: replacement for the first level in the old xml_storage ???
+- `is_latest`: mark what the latest version is  ???
+
+For CI property trees all content will be stored in `value_text` so there will be no migration hindrances.
+Ticketing property trees will use the specific types.
 
 ## json_schema
 
@@ -86,6 +102,10 @@ Something like:
 - activate features like providing a map for addresses
 
 ## avoid LIKE in searches
+
+This will likely involve the addition of generated fields based on `json_storage.pointer`
+
+## Remove the table `xml_storage` altogethere, by storing the stats configuration as a simple JSON field
 
 Optimize the searching only after doing benchmarks.
 
