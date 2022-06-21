@@ -10,15 +10,17 @@ Configuration items can have nested data structure that contains properties. The
 
 It would be nice to combine these features.
  
-# Present state in OTOBO 10.1.x
+# Implementation as of OTOBO 10.1.x
 
-## XML storage
+## Storage in the table xml_storage. 
 
-The table `xml_storage` and the Perl module `Kernel::System::XML` are used for storing the stats configuration and the CI annotation.
+The table `xml_storage` and the Perl module `Kernel::System::XML` are used for storing the stats configuration and the CI property trees.
 The stored data structure is a `XMLHash`.
 A `XMLHash` is a list of undefs and hashrefs. The values of the hashrefs are either strings or other XMLHashes. undefs are used
 primarily as the first element of a XMLHash in order to allow for indexes starting at 1. Thus XMLHashes are like ordered trees.
 They would be real ordered trees if the keys holding an arrayref were really sub elements.
+
+**Note:** The data stored in `xml_storage` is more JSON-like than XML-like.
 
 The table attribute `xml_storage.xml_content_key` holds a path to the value in a nested Perl data structure. Searching is done 
 with `LIKE` searches. There is no indexing of specific content_keys.
@@ -37,9 +39,55 @@ TODO: Does it make sense to switch to DAGs? Might be useful for versioning confi
 
 ## Schema of CI property tree
 
-Everything needed for consistency checking, creation, editing, search. Something like JSON Forms https://jsonforms.io, or https://ui-schema.bemit.codes/ or one of https://json-schema.org/implementations.html#web-ui-generation.
+Currently the description for CI types is homegrown.
+Everything needed for consistency checking, creation, editing, search.
 
-TODO: Look at JSON-Schema and JSON-LD. The JSON schema would describe the complete tree structure, not only the real data.
+# Proposal for changing the underlying data storage
+
+This chapter is about changing the underlying data storage that supports CI property trees and Ticketing property trees. These are the goals:
+
+- be 100 % feature compliant (no new features yet)
+- provide a migration path
+- use standards, specifically JSON-related standards
+- unify CI property trees and Ticketing property trees
+- allow to be performant
+- allow easy addition of new features
+
+The general idea is to keep the basic approach of `xml_storage`.
+
+## json_storage
+
+## json_schema
+
+## eliminate the dynamic field tables 
+
+## enhance the test suite
+
+## create benchmarks
+
+# Proposal for Enhancements
+
+## allow nesting in ticketing property trees
+
+## support the dynamic field types in CI property trees
+
+## Using libraries for generating the UI
+  
+Something like:
+
+- JSON Forms https://jsonforms.io
+- https://ui-schema.bemit.codes/
+- one of https://json-schema.org/implementations.html#web-ui-generation.
+
+## JSON-LD
+
+- add mapping to fully qualified names to the JSON schema
+- emit machine readable JSON-LD in the emitted content
+- activate features like providing a map for addresses
+
+## avoid LIKE in searches
+
+Optimize the searching only after doing benchmarks.
 
 # Excursion: How to store an ordered tree in the database
 
