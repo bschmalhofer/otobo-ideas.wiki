@@ -80,6 +80,10 @@ The table attributes are:
 
 For CI property trees all content will be stored in `value_text` so there will be no migration hindrances.
 Ticketing property trees will use the specific types.
+The **TagKey** entries from `xml_storage` are not needed and can be discarded. Thus there no need to extra **Content** and we do away
+with the dummy `undef` element as the first element of a list.
+
+Searching in `json_storage` is initially done with the same strategy as was used for `xml_storage`.
 
 ## New Database Table `json_schema`
 
