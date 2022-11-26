@@ -120,6 +120,7 @@ See https://stackoverflow.com/questions/39130263/docker-proxy-using-port-when-no
 ## TODO:
 
 * Document the aliases
+* Consistently use the project name `ototest`, reducing the risk of conflicts with parallel setups
 * copy the test report in a subfolder, this simplifies the `docker cp` command
 
 
