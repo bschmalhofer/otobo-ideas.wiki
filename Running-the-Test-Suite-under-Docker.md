@@ -48,18 +48,19 @@ Some extra flexibility can be earned by creating _.env_ from a customized templa
 * `cd ~/devel/OTOBO/otobo-docker`
 * `cp .docker_compose_env_https_selenium  dot_env.m4`
 * In dot_env.m4:
-    * set COMPOSE_PROJECT_NAME=otovar_PROJECT
+    * comment out the line: COMPOSE_PROJECT_NAME=otobo
+    * uncomments the line: COMPOSE_PROJECT_NAME=otovar_PROJECT
     * For S3: add docker-compose/otobo-minio.yml to COMPOSE_FILE
-    * set a value for OTOBO_ROOT_PASSWORD
+    * set a value for OTOBO_ROOT_PASCOMPOSE_PROJECT_NAME=otovar_PROJECTSWORD
     * set OTOBO_WEB_PORT=81, as port 80 is often taken
     * set OTOBO_NGINX_SSL_CERTIFICATE=/etc/nginx/ssl/otobo_nginx-selfsigned.crt
     * set OTOBO_NGINX_SSL_CERTIFICATE_KEY=/etc/nginx/ssl/otobo_nginx-selfsigned.key
-    * uncomment the lines that contain `otovar_REPOSITORY()`
+    * uncomment the reamaining lines that contain the string `otovar_`
 * `./scripts/devel/generate_dot_env.sh --template dot_env.m4 --project=ototest --repository "" --tag local-10.1.x`
-    * create the _.env_ file which holds the setup for Docker Compose
+    * This creates the _.env_ file which holds the setup for Docker Compose
     * ignore the potential warning about .env not existing, the warning is emitted only the first time
 * `echo $COMPOSE_PROJECT_NAME`
-    * **ATTENTION: this deletes deletes the database and the previous OTOBO installation** 
+    * **ATTENTION: this deletes the database and the previous OTOBO installation** 
     * `docker-compose down -v` only when $COMPOSE_PROJECT_NAME is not set 
     * shut down old `ototest` container
     * just to make sure that no old services are running    
