@@ -40,7 +40,8 @@ Now let's create an installation with the current development version of OTOBO.
     * otobo-kerberos                                  local-10.1.x        80c42c0ac8d6   11 seconds ago   1.8GB
     * otobo                                           local-10.1.x        a28138b89d62   55 seconds ago   1.79GB
 
-## Setting up Docker-Compose
+
+## Setting up and Starting Docker-Compose
 
 Some extra flexibility can be earned by creating _.env_ from a customized template. The code for the Docker setup changes only slowly, so we get away with fetching a single branch. See https://doc.otobo.org/manual/installation/stable/en/content/installation-docker.html .
 
@@ -60,7 +61,7 @@ Some extra flexibility can be earned by creating _.env_ from a customized templa
 * `./scripts/devel/generate_dot_env.sh --template dot_env.m4 --project=ototest --repository "" --tag local-10.1.x`
     * This creates the _.env_ file which holds the setup for Docker Compose
     * ignore the potential warning about .env not existing, the warning is emitted only the first time
-* Shut down old contaners 
+* Shut down old containers 
     * `echo $COMPOSE_PROJECT_NAME` 
     * **ATTENTION: this deletes the database and the previous OTOBO installation** 
     * `docker-compose down -v` only when $COMPOSE_PROJECT_NAME is not set 
@@ -80,23 +81,30 @@ Some extra flexibility can be earned by creating _.env_ from a customized templa
     * `ototest_selenium-chrome_1   /opt/bin/entry_point.sh          Up                      4444/tcp, 0.0.0.0:5900->5900/tcp,:::5900->5900/tcp`                                
     * `ototest_web_1               /opt/otobo_install/entrypo ...   Up (health: starting)`
 
+## Aliases
+
+``alias otobo_docker_quick_setup_plain="docker-compose exec web bash -c \"date ; hostname ; rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password otobo_root --http-port 81 --activate-elasticsearch\""``
+``alias otobo_docker_quick_setup_10_1="docker-compose exec web bash -c \"date ; hostname ; rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password otobo_root --http-port 81 --activate-elasticsearch --add-customer-user --add-calendar\""``
+``alias otobo_docker_quick_setup_S3="PATH=\$PATH:~/devel/OTOBO/minio ../otobo/bin/docker/set_up_minio.sh ; docker-compose exec web bash -c \"date ; hostname ; rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password otobo_root --http-port 81 --activate-elasticsearch --add-customer-user --add-calendar --activate-sync-with-S3 \""``
+``alias otobo_docker_test_suite="docker-compose stop daemon ; docker-compose exec web bash -c \" date ; hostname ; bin/docker/run_test_suite.sh\" ; date ; docker-compose start daemon"``
+``alias otobo_docker_test_progress="docker-compose exec web bash -c \"stat -c 'created:  %w' prove_*.out ; stat -c 'modified: %y' prove_*.out ; wc -l prove_*.out ; grep '^not ok ' prove_*.out | grep -v -c '# TODO'\" ; ps waux | grep perl"``
+
 ## setting up OTOBO
 
-The services should be running now, but we still need to do some setup before the test scripts can run.
+The services should be running now, but we still need to do some setup before the test scripts can run. See the aliases above.
 
-* docker exec -t ${COMPOSE_PROJECT_NAME:=ototest}_web_1 bash -c "date ; hostname ; rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password otobo_root --http-port 81 --activate-elasticsearch --add-customer-user --add-calendar"
-    * `${COMPOSE_PROJECT_NAME:=ototest}_web_1` because generally there could be a different project name
+* S3: alias otobo_docker_quick_setup_S3
+* no S3: alias otobo_docker_quick_setup_10_1
+    * docker-compose exec: either $COMPOSE_PROJECT_NAME or the default in .env :
     * port is 81 because that value was set in _.env_
     * replace the DB password with the value from _.env_
     * quick_setup.pl is quicker than running the installer manually
     * activating Elasticsearch and adding a customer and calendar is useful during development
     * _Finished running bin/docker/quick_setup.pl_ indicates success
 
-Actually I have put this comma into an alias. TODO: create alias specifically for running the test suite
-
 ## running the test suite
 
-* `docker-compose stop daemon ; docker exec -t ${COMPOSE_PROJECT_NAME:=ototest}_web_1 bash -c " date ; hostname ; bin/docker/run_test_suite.sh" ; date ; docker-compose start daemon`
+*  `otobo_docker_test_suite`
     * The daemon should not be running during the test suite, but test scripts might start it indepently
     * takes about 1.5 h on my notebook
 
@@ -105,7 +113,7 @@ Actually I have put this comma into an alias. TODO: create alias specifically fo
 Switch to another console or to another screen.
 
 * `cd ~/devel/OTOBO/otobo`
-* `docker exec -t ${COMPOSE_PROJECT_NAME:=otobo}_web_1 bash -c "stat -c '\''created:  %w'\'' prove_*.out ; stat -c '\''modified: %y'\'' prove_*.out ; wc -l prove_*.out ; grep '\''^not ok '\'' prove_*.out | grep -v -c '\''# TODO'\''" ; ps waux | grep perl`
+* `otobo_docker_test_progress` 
 * Use Remina for watching Chrome. The host is `localhost` and the password is `secret`.
 * After the run `docker cp ototest_web_1:/opt/otobo/prove_10.0.x_2021-06-02-140536.out .`
     * use the file name from the command before
