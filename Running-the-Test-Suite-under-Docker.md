@@ -30,6 +30,7 @@ Now let's create an installation with the current development version of OTOBO.
 * `git clone https://github.com/RotherOSS/otobo`
 * `cd ~/devel/OTOBO/otobo`
 * `git checkout rel-10_1`
+* S3: activate S3 in _Kernel/Config.pm.docker.dist_
 * `./bin/docker/build_docker_images.sh`      # this takes a while, created images are tagged as local-10.1.x
 * `docker images | grep local-10.1.x`        # verify that we have actually built the images
     * otobo-selenium-chrome                           local-10.1.x        7aca398f12ca   3 seconds ago    1.07GB
@@ -59,7 +60,8 @@ Some extra flexibility can be earned by creating _.env_ from a customized templa
 * `./scripts/devel/generate_dot_env.sh --template dot_env.m4 --project=ototest --repository "" --tag local-10.1.x`
     * This creates the _.env_ file which holds the setup for Docker Compose
     * ignore the potential warning about .env not existing, the warning is emitted only the first time
-* `echo $COMPOSE_PROJECT_NAME`
+* Shut down old contaners 
+    * `echo $COMPOSE_PROJECT_NAME` 
     * **ATTENTION: this deletes the database and the previous OTOBO installation** 
     * `docker-compose down -v` only when $COMPOSE_PROJECT_NAME is not set 
     * shut down old `ototest` container
