@@ -1,7 +1,9 @@
 # How to Run the Test Suite including the Selenium Tests
 
 This page should give people that want to run the OTOBO test suite some pointers. Everything runs in on a single machine in Docker containers.
-The tests should run on a local build of the Docker images.  
+The tests should run on a local build of the Docker images.
+
+The special case of running with S3 backend is also covered here.
 
 Here is a list of what we need to set up:
 
@@ -40,7 +42,6 @@ Now let's create an installation with the current development version of OTOBO.
     * otobo-kerberos                                  local-10.1.x        80c42c0ac8d6   11 seconds ago   1.8GB
     * otobo                                           local-10.1.x        a28138b89d62   55 seconds ago   1.79GB
 
-
 ## Setting up and Starting Docker-Compose
 
 Some extra flexibility can be earned by creating _.env_ from a customized template. The code for the Docker setup changes only slowly, so we get away with fetching a single branch. See https://doc.otobo.org/manual/installation/stable/en/content/installation-docker.html .
@@ -53,11 +54,11 @@ Some extra flexibility can be earned by creating _.env_ from a customized templa
     * comment out the line: COMPOSE_PROJECT_NAME=otobo
     * uncomments the line: COMPOSE_PROJECT_NAME=otovar_PROJECT
     * For S3: add docker-compose/otobo-minio.yml to COMPOSE_FILE
-    * set a value for OTOBO_ROOT_PASCOMPOSE_PROJECT_NAME=otovar_PROJECTSWORD
+    * set COMPOSE_PROJECT_NAME=otovar_PROJECTS
     * set OTOBO_WEB_PORT=81, as port 80 is often taken
     * set OTOBO_NGINX_SSL_CERTIFICATE=/etc/nginx/ssl/otobo_nginx-selfsigned.crt
     * set OTOBO_NGINX_SSL_CERTIFICATE_KEY=/etc/nginx/ssl/otobo_nginx-selfsigned.key
-    * uncomment the reamaining lines that contain the string `otovar_`
+    * uncomment the remaining lines that contain the string `otovar_`
 * `./scripts/devel/generate_dot_env.sh --template dot_env.m4 --project=ototest --repository "" --tag local-10.1.x`
     * This creates the _.env_ file which holds the setup for Docker Compose
     * ignore the potential warning about .env not existing, the warning is emitted only the first time
@@ -93,14 +94,16 @@ Some extra flexibility can be earned by creating _.env_ from a customized templa
 
 The services should be running now, but we still need to do some setup before the test scripts can run. See the aliases above.
 
-* S3: alias otobo_docker_quick_setup_S3
-* no S3: alias otobo_docker_quick_setup_10_1
-    * docker-compose exec: either $COMPOSE_PROJECT_NAME or the default in .env :
+* S3: `otobo_docker_quick_setup_S3`
+* no S3: `otobo_docker_quick_setup_10_1`
+    * docker-compose exec: take COMPOSE_PROJECT_NAME either from the environment or from the default in _.env_
     * port is 81 because that value was set in _.env_
     * replace the DB password with the value from _.env_
     * quick_setup.pl is quicker than running the installer manually
-    * activating Elasticsearch and adding a customer and calendar is useful during development
+    * activating Elasticsearch
+    * adding a customer (tina/tina) and a calendar is useful during development
     * _Finished running bin/docker/quick_setup.pl_ indicates success
+    * S3: activate S3 related SysConfig settings
 
 ## running the test suite
 
@@ -120,11 +123,11 @@ Switch to another console or to another screen.
 
 ## Cleaning up
 
-* `docker-compose down -v`
+* `docker-compose down -v` 
 
 ## Getting out of a mess
 
-Sometimes everyting becomes messed up. Services don't shut down or start up properly. docker-proxy processes still run even if all containers are stopped. In this case try:
+Sometimes everything becomes messed up. Services don't shut down or start up properly. docker-proxy processes still run even if all containers are stopped. In this case try:
 
 * sudo service docker stop
 * sudo rm -f /var/lib/docker/network/files/local-kv.db
@@ -134,8 +137,4 @@ See https://stackoverflow.com/questions/39130263/docker-proxy-using-port-when-no
 
 ## TODO:
 
-* Document the aliases
-* Consistently use the project name `ototest`, reducing the risk of conflicts with parallel setups
 * copy the test report in a subfolder, this simplifies the `docker cp` command
-
-
