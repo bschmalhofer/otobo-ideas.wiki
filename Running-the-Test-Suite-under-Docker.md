@@ -117,7 +117,7 @@ The services should be running now, but we still need to do some setup before th
 
 Switch to another console or to another screen.
 
-* `cd ~/devel/OTOBO/otobo`
+* `cd ~/devel/OTOBO/otobo-docker`
 * `otobo_docker_test_progress` 
 * Use Remina for watching Chrome. The host is `localhost` and the password is `secret`.
 * After the run `docker cp ototest_web_1:/opt/otobo/prove_10.0.x_2021-06-02-140536.out .`
