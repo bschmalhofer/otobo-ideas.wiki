@@ -63,7 +63,7 @@ Some extra flexibility can be earned by creating _.env_ from a customized templa
     * This creates the _.env_ file which holds the setup for Docker Compose
     * ignore the potential warning about .env not existing, the warning is emitted only the first time
 * Shut down old containers 
-    * `echo $COMPOSE_PROJECT_NAME` 
+    * `otobo_show_project` 
     * **ATTENTION: this deletes the database and the previous OTOBO installation** 
     * `docker-compose down -v` only when $COMPOSE_PROJECT_NAME is not set 
     * shut down old `ototest` container
@@ -83,7 +83,7 @@ Some extra flexibility can be earned by creating _.env_ from a customized templa
     * `ototest_web_1               /opt/otobo_install/entrypo ...   Up (health: starting)`
 
 ## Aliases
-
+``alias otobo_show_project='echo $COMPOSE_PROJECT_NAME'``
 ``alias otobo_docker_quick_setup_plain="docker-compose exec web bash -c \"date ; hostname ; rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password otobo_root --http-port 81 --activate-elasticsearch\""``
 ``alias otobo_docker_quick_setup_10_1="docker-compose exec web bash -c \"date ; hostname ; rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password otobo_root --http-port 81 --activate-elasticsearch --add-customer-user --add-calendar\""``
 ``alias otobo_docker_quick_setup_S3="PATH=\$PATH:~/devel/OTOBO/minio ../otobo/bin/docker/set_up_minio.sh ; docker-compose exec web bash -c \"date ; hostname ; rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password otobo_root --http-port 81 --activate-elasticsearch --add-customer-user --add-calendar --activate-sync-with-S3 \""``
