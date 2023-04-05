@@ -85,9 +85,8 @@ Some extra flexibility can be earned by creating _.env_ from a customized templa
 ## Aliases
 ```
 alias otobo_show_project='echo $COMPOSE_PROJECT_NAME'
-alias otobo_docker_quick_setup_plain="docker-compose exec web bash -c \"date ; hostname ; rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password otobo_root --http-port 81 --activate-elasticsearch\""
-alias otobo_docker_quick_setup_10_1="docker-compose exec web bash -c \"date ; hostname ; rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password otobo_root --http-port 81 --activate-elasticsearch --add-customer-user --add-calendar\""
-alias otobo_docker_quick_setup_S3="PATH=\$PATH:~/devel/OTOBO/minio ../otobo/bin/docker/set_up_minio.sh ; docker-compose exec web bash -c \"date ; hostname ; rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password otobo_root --http-port 81 --activate-elasticsearch --add-customer-user --add-calendar --activate-sync-with-S3 \""
+alias otobo_docker_quick_setup="docker compose exec web bash -c \"date ; hostname ; rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password otobo_root --http-port 81 --activate-elasticsearch --add-customer-user --add-calendar\""
+alias otobo_docker_quick_setup_S3="PATH=\$PATH:~/devel/OTOBO/minio ../../otobo/bin/docker/set_up_minio.sh ; docker compose exec web bash -c \"date ; hostname ; rm -f Kernel/Config/Files/ZZZAAuto.pm ; bin/docker/quick_setup.pl --db-password otobo_root --http-port 81 --activate-elasticsearch --add-customer-user --add-calendar --activate-sync-with-S3 \""
 alias otobo_docker_test_suite="docker-compose stop daemon ; docker-compose exec web bash -c \" date ; hostname ; bin/docker/run_test_suite.sh\" ; date ; docker-compose start daemon"
 alias otobo_docker_test_progress="docker-compose exec web bash -c \"stat -c 'created:  %w' prove_*.out ; stat -c 'modified: %y' prove_*.out ; wc -l prove_*.out ; grep '^not ok ' prove_*.out | grep -v -c '# TODO'\" ; ps waux | grep perl"
 ```
@@ -96,7 +95,7 @@ alias otobo_docker_test_progress="docker-compose exec web bash -c \"stat -c 'cre
 
 The services should be running now, but we still need to do some setup before the test scripts can run. See the aliases above.
 
-* S3: `otobo_docker_quick_setup_S3`
+* S3: `otobo_docker_quick_setup_S3` this also creates the MinIO bucket and the MinIO user 
 * no S3: `otobo_docker_quick_setup_10_1`
     * docker-compose exec: take COMPOSE_PROJECT_NAME either from the environment or from the default in _.env_
     * port is 81 because that value was set in _.env_
