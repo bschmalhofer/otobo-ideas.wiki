@@ -70,8 +70,11 @@ Some extra flexibility can be earned by creating _.env_ from a customized templa
     * just to make sure that no old services are running    
 * `docker ps`
     * check whether there other possibly conflicting container running
-* `docker-compose up -d`
-    * this pulls in some more images: Redis and Chrome
+* non-S3:
+    * `docker compose up -d`
+* S3:
+    * remove the opt_otobo volume from _docker-compose/otobo-base.yml_
+    * `docker compose up -d --scale web=4`
 * `docker-compose ps`
     * `ototest_daemon_1            /opt/otobo_install/entrypo ...   Up (health: starting)`                                                                                     
     * `ototest_db_1                docker-entrypoint.sh --max ...   Up (health: starting)   0.0.0.0:3307->3306/tcp,:::3307->3306/tcp`                                          
